@@ -2,7 +2,6 @@
 
 import { ResellerSidebar } from "@/components/reseller/ResellerSidebar";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { useCurrency } from "@/lib/currency";
 import { Layers, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -23,7 +22,6 @@ export default function ResellerPortalLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const { currency, setCurrency } = useCurrency();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
@@ -74,13 +72,6 @@ export default function ResellerPortalLayout({
         </div>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setCurrency(currency === "BDT" ? "USD" : "BDT")}
-            className="cursor-pointer rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-bold text-slate-700"
-          >
-            {currency === "BDT" ? "৳ BDT" : "$ USD"}
-          </button>
           <Link
             href="/reseller-portal/deploy"
             className="inline-flex items-center gap-1 rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-indigo-700"
@@ -106,35 +97,6 @@ export default function ResellerPortalLayout({
         </div>
 
         <div className="flex items-center gap-3">
-          <div
-            className="inline-flex items-center rounded-lg border border-slate-200/90 bg-slate-100/70 p-0.5 text-xs font-semibold"
-            role="group"
-            aria-label="Currency selector"
-          >
-            <button
-              type="button"
-              onClick={() => setCurrency("BDT")}
-              className={`cursor-pointer rounded-md px-2.5 py-1 transition-all ${
-                currency === "BDT"
-                  ? "bg-white text-slate-900 shadow-2xs"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              ৳ BDT
-            </button>
-            <button
-              type="button"
-              onClick={() => setCurrency("USD")}
-              className={`cursor-pointer rounded-md px-2.5 py-1 transition-all ${
-                currency === "USD"
-                  ? "bg-white text-slate-900 shadow-2xs"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              $ USD
-            </button>
-          </div>
-
           <Link
             href="/reseller-portal/deploy"
             className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-indigo-700"

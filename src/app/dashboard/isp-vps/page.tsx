@@ -1,7 +1,7 @@
 "use client";
 
 import { CountryFlag } from "@/components/ui/CountryFlag";
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import { HOT_DEALS_LIST } from "@/lib/data/deals";
 import { ISP_PLANS } from "@/lib/data/plans";
 import {
@@ -52,7 +52,6 @@ const COUNTRY_CARRIERS: Record<
 
 export default function DashboardDeployIspPage() {
   const router = useRouter();
-  const { formatPrice } = useCurrency();
 
   const [country, setCountry] = useState("us");
   const [carrier, setCarrier] = useState("All");

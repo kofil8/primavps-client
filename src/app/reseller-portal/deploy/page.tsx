@@ -1,7 +1,7 @@
 "use client";
 
 import { CountryFlag } from "@/components/ui/CountryFlag";
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import { ISP_PLANS } from "@/lib/data/plans";
 import {
   bulkDeployServers,
@@ -48,7 +48,6 @@ const CLOUD_PRESETS = [
 
 export default function ResellerBulkDeployPage() {
   const router = useRouter();
-  const { formatPrice } = useCurrency();
   const [state, setState] = useState(DEFAULT_RESELLER_STATE);
 
   const [productType, setProductType] = useState<"isp" | "cloud">("isp");

@@ -2,7 +2,7 @@
 
 import { StatusPill } from "@/components/dashboard/StatusPill";
 import { CountryFlag } from "@/components/ui/CountryFlag";
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import {
   getStoredInvoices,
   getStoredServices,
@@ -20,7 +20,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 export default function DashboardOverviewPage() {
-  const { formatPrice } = useCurrency();
   const [services, setServices] = useState<ReturnType<typeof getStoredServices>>([]);
   const [invoices, setInvoices] = useState<ReturnType<typeof getStoredInvoices>>([]);
   const [tickets, setTickets] = useState<ReturnType<typeof getStoredTickets>>([]);

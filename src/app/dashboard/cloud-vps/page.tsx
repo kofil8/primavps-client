@@ -1,7 +1,7 @@
 "use client";
 
 import { CountryFlag } from "@/components/ui/CountryFlag";
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import {
   ArrowRight,
   Cpu,
@@ -35,7 +35,6 @@ const CYCLES = [
 
 export default function DashboardDeployCloudPage() {
   const router = useRouter();
-  const { formatPrice } = useCurrency();
 
   const [regionId, setRegionId] = useState(REGIONS[0].id);
   const [osId, setOsId] = useState(OS_OPTIONS[0].id);

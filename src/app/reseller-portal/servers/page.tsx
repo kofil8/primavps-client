@@ -2,7 +2,7 @@
 
 import { StatusPill } from "@/components/dashboard/StatusPill";
 import { CountryFlag } from "@/components/ui/CountryFlag";
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import {
   DEFAULT_RESELLER_STATE,
   getResellerState,
@@ -23,7 +23,6 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 export default function ResellerFleetServersPage() {
-  const { formatPrice } = useCurrency();
   const [state, setState] = useState(DEFAULT_RESELLER_STATE);
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<"all" | "running" | "stopped">("all");

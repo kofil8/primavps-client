@@ -1,6 +1,6 @@
 "use client";
 
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import { CloudPreset, calculateCloudPrice } from "@/lib/data/plans";
 import { Cpu, HardDrive, Minus, Plus } from "lucide-react";
 
@@ -32,7 +32,6 @@ export function CloudResourceSliders({
   onChangeRam,
   onChangeNvme,
 }: CloudResourceSlidersProps) {
-  const { formatPrice } = useCurrency();
 
   const sliderClass =
     "h-2 w-full cursor-pointer appearance-none rounded-full bg-slate-200 accent-blue-600";

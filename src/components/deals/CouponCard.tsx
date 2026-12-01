@@ -1,6 +1,6 @@
 "use client";
 
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import { HotDeal } from "@/lib/data/deals";
 import { ArrowRight, Check, Copy } from "lucide-react";
 import Link from "next/link";
@@ -42,7 +42,6 @@ const ACCENT_STYLES: Record<
 };
 
 export function CouponCard({ deal }: CouponCardProps) {
-  const { formatPrice } = useCurrency();
   const [copied, setCopied] = useState(false);
   const styles = ACCENT_STYLES[deal.accent];
 

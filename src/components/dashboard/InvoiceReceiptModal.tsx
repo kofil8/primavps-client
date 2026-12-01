@@ -1,6 +1,6 @@
 "use client";
 
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import { CheckCircle2, Printer, X } from "lucide-react";
 
 export interface ReceiptInvoice {
@@ -21,7 +21,6 @@ export function InvoiceReceiptModal({
   invoice,
   onClose,
 }: InvoiceReceiptModalProps) {
-  const { formatPrice } = useCurrency();
   if (!invoice) return null;
 
   return (

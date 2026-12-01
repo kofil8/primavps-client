@@ -4,7 +4,7 @@ import { IpSwapModal } from "@/components/dashboard/IpSwapModal";
 import { RdpCredentialsCard } from "@/components/dashboard/RdpCredentialsCard";
 import { StatusPill } from "@/components/dashboard/StatusPill";
 import { CountryFlag } from "@/components/ui/CountryFlag";
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import {
   getStoredServices,
   updateStoredService,
@@ -28,7 +28,6 @@ import { toast } from "sonner";
 
 export default function ServiceDetailPage() {
   const params = useParams<{ id: string }>();
-  const { formatPrice } = useCurrency();
 
   const [services] = useState(getStoredServices);
   const baseService =

@@ -1,7 +1,7 @@
 "use client";
 
 import { COMPANY_INFO } from "@/lib/config/company";
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import { ISP_PLANS } from "@/lib/data/plans";
 import {
   ArrowRight,
@@ -120,7 +120,6 @@ const POLICY_ITEMS = [
 ];
 
 export default function PublicResellersPage() {
-  const { formatPrice } = useCurrency();
   const [selectedTierId, setSelectedTierId] =
     useState<(typeof TIERS)[number]["id"]>("gold");
 

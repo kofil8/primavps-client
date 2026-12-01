@@ -4,7 +4,7 @@ import { LazyChatWidget } from "@/components/LazyChatWidget";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SessionUserProvider } from "@/lib/auth/client-session";
 import { getDisplayName, getSession } from "@/lib/auth/current-session";
-import { CurrencyProvider } from "@/lib/currency";
+import { LanguageProvider } from "@/lib/language";
 import { bodyFont, displayFont, monoFont } from "@/lib/fonts";
 import { siteGraphSchema } from "@/lib/schema";
 import {
@@ -93,7 +93,7 @@ export default async function RootLayout({
       >
         <JsonLd data={siteGraphSchema()} />
         <SessionUserProvider user={user}>
-          <CurrencyProvider>
+          <LanguageProvider>
             <SiteHeader user={user} />
             <main className="flex-1">{children}</main>
             <Footer />
@@ -104,7 +104,7 @@ export default async function RootLayout({
               closeButton
               toastOptions={{ className: "font-sans text-xs sm:text-sm" }}
             />
-          </CurrencyProvider>
+          </LanguageProvider>
         </SessionUserProvider>
       </body>
     </html>

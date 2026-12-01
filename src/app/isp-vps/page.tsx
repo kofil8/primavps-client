@@ -3,7 +3,7 @@
 import { LazyCheckoutDrawer } from "@/components/sections/isp/LazyCheckoutDrawer";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { useSessionUser } from "@/lib/auth/client-session";
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import { ISP_PLANS, IspPlan } from "@/lib/data/plans";
 import {
   AlertTriangle,
@@ -98,7 +98,6 @@ const TRUST_POINTS = [
 ];
 
 function IspVpsContent() {
-  const { formatPrice } = useCurrency();
   const sessionUser = useSessionUser();
   const isReseller = sessionUser?.role === "RESELLER";
   const searchParams = useSearchParams();

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import { FLASH_PREVIEW_ITEMS, MAX_DISCOUNT_PERCENT } from "@/lib/data/deals";
 import { ArrowDown, Sparkles } from "lucide-react";
 import Image from "next/image";
@@ -21,7 +21,6 @@ function getTimeRemaining() {
 }
 
 export function DealsHero() {
-  const { formatPrice } = useCurrency();
   const mounted = useSyncExternalStore(
     emptySubscribe,
     () => true,

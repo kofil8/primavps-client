@@ -1,7 +1,7 @@
 "use client";
 
 import { CountryFlag } from "@/components/ui/CountryFlag";
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import {
   getAdminState,
   resolveIpSwap,
@@ -25,7 +25,6 @@ function suggestFreshIp(country: string) {
 }
 
 export default function AdminIpSwapsPage() {
-  const { formatPrice } = useCurrency();
   const [swaps, setSwaps] = useState<AdminIpSwap[]>([]);
   const [filter, setFilter] = useState<SwapFilter>("PENDING");
   const [draftIps, setDraftIps] = useState<Record<string, string>>({});

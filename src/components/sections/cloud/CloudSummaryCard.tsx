@@ -1,7 +1,7 @@
 "use client";
 
 import { CountryFlag } from "@/components/ui/CountryFlag";
-import { useCurrency } from "@/lib/currency";
+import { formatPrice, formatHourly } from "@/lib/utils";
 import { CloudOs, CloudRegion } from "@/lib/data/plans";
 import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
@@ -29,7 +29,6 @@ export function CloudSummaryCard({
   totalPrice,
   onDeploy,
 }: CloudSummaryCardProps) {
-  const { formatPrice, formatHourly } = useCurrency();
   const activeCountryCode = getRegionCountryCode(region);
 
   return (

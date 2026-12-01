@@ -1,6 +1,6 @@
 "use client";
 
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import {
   DEFAULT_RESELLER_STATE,
   getResellerState,
@@ -20,7 +20,6 @@ const PRESETS_BDT = [5000, 15000, 35000, 75000];
 const METHODS = ["bKash Merchant", "Nagad", "SSLCommerz Card", "Bank Transfer"];
 
 export default function ResellerWalletPage() {
-  const { formatPrice } = useCurrency();
   const [state, setState] = useState(DEFAULT_RESELLER_STATE);
   const [amount, setAmount] = useState(15000);
   const [method, setMethod] = useState(METHODS[0]);

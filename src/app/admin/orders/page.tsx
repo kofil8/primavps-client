@@ -2,7 +2,7 @@
 
 import { ProvisionModal } from "@/components/admin/ProvisionModal";
 import { CountryFlag } from "@/components/ui/CountryFlag";
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import {
   getAdminState,
   provisionAdminOrder,
@@ -25,7 +25,6 @@ const STATUS_BADGE: Record<AdminOrderStatus, string> = {
 };
 
 export default function AdminOrdersPage() {
-  const { formatPrice } = useCurrency();
   const [orders, setOrders] = useState<AdminOrder[]>([]);
   const [tab, setTab] = useState<StatusTab>("ALL");
   const [query, setQuery] = useState("");

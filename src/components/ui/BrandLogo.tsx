@@ -13,18 +13,19 @@ interface BrandLogoProps {
   variant?: "full" | "mark";
   theme?: BrandLogoTheme;
   size?: BrandLogoSize;
+  showTagline?: boolean;
   className?: string;
 }
 
 const MARK_SIZES: Record<BrandLogoSize, string> = {
   sm: "size-7",
-  md: "size-8",
-  lg: "size-10",
+  md: "size-9",
+  lg: "size-11",
 };
 
 const TEXT_SIZES: Record<BrandLogoSize, string> = {
   sm: "text-base",
-  md: "text-base sm:text-lg",
+  md: "text-lg sm:text-[21px]",
   lg: "text-xl sm:text-2xl",
 };
 
@@ -96,8 +97,11 @@ export function BrandLogo({
   variant = "full",
   theme = "light",
   size = "md",
+  showTagline,
   className = "",
 }: BrandLogoProps) {
+  const displayTagline = showTagline ?? size !== "sm";
+
   const primaColor =
     theme === "dark"
       ? "text-white"
@@ -112,6 +116,13 @@ export function BrandLogo({
         ? "text-current opacity-70"
         : "text-blue-600";
 
+  const taglineColor =
+    theme === "dark"
+      ? "text-slate-400"
+      : theme === "mono"
+        ? "text-current opacity-65"
+        : "text-slate-500";
+
   return (
     <span
       className={`inline-flex shrink-0 items-center gap-2 select-none sm:gap-2.5 ${className}`}
@@ -122,11 +133,20 @@ export function BrandLogo({
         className="shadow-xs transition-transform duration-200 group-hover:scale-105"
       />
       {variant === "full" && (
-        <span
-          className={`font-display ${TEXT_SIZES[size]} leading-none font-extrabold tracking-[-0.025em]`}
-        >
-          <span className={primaColor}>prima</span>
-          <span className={vpsColor}>vps</span>
+        <span className="flex flex-col justify-center">
+          <span
+            className={`font-display ${TEXT_SIZES[size]} leading-none font-black uppercase tracking-[0.02em]`}
+          >
+            <span className={primaColor}>PRIMA</span>
+            <span className={vpsColor}>VPS</span>
+          </span>
+          {displayTagline && (
+            <span
+              className={`mt-1 text-[7.5px] leading-none font-bold uppercase tracking-[0.17em] sm:text-[8px] ${taglineColor}`}
+            >
+              ISP IP | CLOUD | SERVERS
+            </span>
+          )}
         </span>
       )}
     </span>

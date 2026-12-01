@@ -2,7 +2,7 @@
 
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { useSessionUser } from "@/lib/auth/client-session";
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import { HOT_DEALS_LIST } from "@/lib/data/deals";
 import { IspPlan } from "@/lib/data/plans";
 import { AlertTriangle, ArrowRight, Lock, MapPin, X } from "lucide-react";
@@ -161,7 +161,6 @@ export function CheckoutDrawer({
   onClose,
 }: CheckoutDrawerProps) {
   const router = useRouter();
-  const { formatPrice } = useCurrency();
   const sessionUser = useSessionUser();
   const isLoggedIn = Boolean(sessionUser);
   const isReseller = sessionUser?.role === "RESELLER";

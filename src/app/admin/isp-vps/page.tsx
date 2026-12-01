@@ -1,6 +1,6 @@
 "use client";
 
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import {
   getAdminState,
   updateIspPlan,
@@ -11,7 +11,6 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 export default function AdminIspVpsPage() {
-  const { formatPrice } = useCurrency();
   const [plans, setPlans] = useState<AdminIspPlan[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draft, setDraft] = useState<Partial<AdminIspPlan>>({});

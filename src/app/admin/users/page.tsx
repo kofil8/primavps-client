@@ -1,7 +1,7 @@
 "use client";
 
 import { UserFormModal } from "@/components/admin/UserFormModal";
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import { getAdminState, type AdminOrder } from "@/lib/services/admin-store";
 import {
   adjustUserWallet,
@@ -46,7 +46,6 @@ const ROLE_STYLES: Record<ExtendedUserRole, string> = {
 };
 
 export default function AdminUsersPage() {
-  const { formatPrice } = useCurrency();
 
   // Query state (Search, Filter, Sort, Pagination)
   const [search, setSearch] = useState("");

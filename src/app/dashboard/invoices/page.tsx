@@ -5,14 +5,13 @@ import {
   ReceiptInvoice,
 } from "@/components/dashboard/InvoiceReceiptModal";
 import { StatusPill } from "@/components/dashboard/StatusPill";
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import { getStoredInvoices } from "@/lib/services/portal-store";
 import { FileText } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
 export default function DashboardInvoicesPage() {
-  const { formatPrice } = useCurrency();
   const [invoices] = useState(getStoredInvoices);
   const [selectedReceipt, setSelectedReceipt] = useState<ReceiptInvoice | null>(
     null,

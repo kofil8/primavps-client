@@ -2,7 +2,7 @@
 
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { Reveal } from "@/components/ui/reveal";
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import { ArrowRight, Check, Globe } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -114,7 +114,6 @@ const TIERS: PlanTier[] = [
 ];
 
 export function IspPlansSection() {
-  const { formatPrice } = useCurrency();
   const [selectedCountryCode, setSelectedCountryCode] = useState("us");
 
   const currentCountry =
@@ -123,7 +122,7 @@ export function IspPlansSection() {
   return (
     <section
       id="pricing"
-      className="border-b border-slate-200 bg-white py-12 sm:py-16 lg:py-24"
+      className="border-b border-slate-200 bg-white pt-8 pb-12 sm:pt-10 sm:pb-14 lg:pt-10 lg:pb-16 xl:pt-12 xl:pb-18"
     >
       <div className="shell">
         {/* Header + Global Location Switcher */}

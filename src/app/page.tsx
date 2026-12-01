@@ -2,7 +2,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { CustomerReviewsCarousel } from "@/components/sections/home/CustomerReviewsCarousel";
 import { GlobalNetworkMap } from "@/components/sections/home/GlobalNetworkMap";
 import { HeroSection } from "@/components/sections/home/HeroSection";
-import { HowItWorks } from "@/components/sections/home/HowItWorks";
+import { IncludeInEveryPlan } from "@/components/sections/home/IncludeInEveryPlan";
 import { IspFaq } from "@/components/sections/home/IspFaq";
 import { IspPlansSection } from "@/components/sections/home/IspPlansSection";
 import { WhyTrustUs } from "@/components/sections/home/WhyTrustUs";
@@ -18,8 +18,8 @@ export default function HomePage() {
       {/* 1. Hero — clean ISP-First headline, US/UK/DE/FR country selector, live IP proof card */}
       <HeroSection />
 
-      {/* 2. How it works */}
-      <HowItWorks />
+      {/* 2. Included in every plan */}
+      <IncludeInEveryPlan />
 
       {/* 3. Residential ISP RDP Plans — 3 clean tiers with in-card country selector dropdown */}
       <IspPlansSection />

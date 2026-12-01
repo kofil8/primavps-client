@@ -14,7 +14,7 @@ import type { CheckoutPlan } from "@/components/sections/isp/CheckoutDrawer";
 import { LazyCheckoutDrawer } from "@/components/sections/isp/LazyCheckoutDrawer";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { useSessionUser } from "@/lib/auth/client-session";
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import {
   CLOUD_OS_LIST,
   CLOUD_PRESETS,
@@ -31,7 +31,6 @@ import { Suspense, useState } from "react";
 import { SiAmd } from "react-icons/si";
 
 function CloudVpsContent() {
-  const { formatPrice } = useCurrency();
   const sessionUser = useSessionUser();
   const isReseller = sessionUser?.role === "RESELLER";
   const searchParams = useSearchParams();

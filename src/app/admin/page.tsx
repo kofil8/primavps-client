@@ -2,7 +2,7 @@
 
 import { ProvisionModal } from "@/components/admin/ProvisionModal";
 import { CountryFlag } from "@/components/ui/CountryFlag";
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import {
   getAdminState,
   provisionAdminOrder,
@@ -24,7 +24,6 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 export default function AdminOverviewPage() {
-  const { formatPrice } = useCurrency();
   const [state, setState] = useState<AdminState | null>(null);
   const [selectedOrder, setSelectedOrder] = useState<AdminOrder | null>(null);
 

@@ -7,7 +7,7 @@ import {
   NagadLogo,
   VisaLogo,
 } from "@/components/ui/PaymentLogos";
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import { HOT_DEALS_LIST } from "@/lib/data/deals";
 import { ISP_PLANS } from "@/lib/data/plans";
 import {
@@ -103,7 +103,6 @@ function evaluateCoupon(codeRaw: string, orderType: "isp" | "cloud") {
 function CheckoutContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { formatPrice } = useCurrency();
 
   const orderType = searchParams.get("type") === "cloud" ? "cloud" : "isp";
   const planParam = (searchParams.get("plan") || "pro").toLowerCase();

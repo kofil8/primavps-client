@@ -2,14 +2,13 @@
 
 import { StatusPill } from "@/components/dashboard/StatusPill";
 import { CountryFlag } from "@/components/ui/CountryFlag";
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import { getStoredServices } from "@/lib/services/portal-store";
 import { ArrowRight, Plus, Server } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
 export default function DashboardServicesPage() {
-  const { formatPrice } = useCurrency();
   const [services] = useState(getStoredServices);
   const [filter, setFilter] = useState<"all" | "running" | "stopped">("all");
 

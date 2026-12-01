@@ -1,7 +1,7 @@
 "use client";
 
 import { StatusPill } from "@/components/dashboard/StatusPill";
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import {
   addResellerClient,
   DEFAULT_RESELLER_STATE,
@@ -12,7 +12,6 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 export default function ResellerClientsPage() {
-  const { formatPrice } = useCurrency();
   const [state, setState] = useState(DEFAULT_RESELLER_STATE);
   const [modalOpen, setModalOpen] = useState(false);
 

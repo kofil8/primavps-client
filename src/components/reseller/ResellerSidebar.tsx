@@ -1,7 +1,7 @@
 "use client";
 
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { useCurrency } from "@/lib/currency";
+import { formatPrice } from "@/lib/utils";
 import {
   DEFAULT_RESELLER_STATE,
   getResellerState,
@@ -47,7 +47,6 @@ export function ResellerSidebar({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { formatPrice } = useCurrency();
   const [signingOut, setSigningOut] = useState(false);
   const [state, setState] = useState(DEFAULT_RESELLER_STATE);
 
