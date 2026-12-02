@@ -2,6 +2,8 @@
 
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { Reveal } from "@/components/ui/reveal";
+import type { Localized } from "@/lib/i18n";
+import { useLanguage } from "@/lib/language";
 import { Activity, ArrowRight, CheckCircle2, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,19 +11,23 @@ import { useState } from "react";
 
 type LocationId = "usa" | "europe" | "dhaka";
 
-interface NetworkLocation {
-  id: LocationId;
+interface LocationCopy {
   city: string;
   tag: string;
-  flags: string[];
   role: string;
   detail: string;
   latency: string;
   status: string;
   footerLabel: string;
+  mapTooltip: string;
+}
+
+interface NetworkLocation {
+  id: LocationId;
+  flags: string[];
+  copy: Localized<LocationCopy>;
   mapX: string;
   mapY: string;
-  mapTooltip: string;
   tooltipAlign: string;
   dotColor: string;
   pingColor: string;
@@ -52,54 +58,99 @@ const US_SECONDARY_STATES = [
 const LOCATIONS: NetworkLocation[] = [
   {
     id: "usa",
-    city: "USA (Ashburn & Dallas)",
-    tag: "US ISP & Cloud Hub",
     flags: ["us"],
-    role: "AT&T · Comcast · Verizon · Cox · Spectrum +২",
-    detail:
-      "Ashburn, VA ও Dallas, TX ডেটাসেন্টারে হোস্টেড—মাল্টি-স্টেট US জিওলোকেশন (CA, FL, GA, IL, VA, TX ও আরও স্টেট) সহ ডেডিকেটেড স্ট্যাটিক রেসিডেন্সিয়াল IP।",
-    latency: "~178 ms",
-    status: "99.98% Uptime SLA",
-    footerLabel: "Tier-1 US Network",
+    copy: {
+      en: {
+        city: "USA (Ashburn & Dallas)",
+        tag: "US ISP & Cloud Hub",
+        role: "AT&T · Comcast · Verizon · Cox · Spectrum +2",
+        detail:
+          "Hosted in Ashburn, VA and Dallas, TX — dedicated static residential IPs with multi-state US geolocation (CA, FL, GA, IL, VA, TX and more).",
+        latency: "~178 ms",
+        status: "99.98% Uptime SLA",
+        footerLabel: "Tier-1 US Network",
+        mapTooltip: "Ashburn & Dallas (~178 ms)",
+      },
+      bn: {
+        city: "USA (Ashburn & Dallas)",
+        tag: "US ISP & Cloud Hub",
+        role: "AT&T · Comcast · Verizon · Cox · Spectrum +২",
+        detail:
+          "Ashburn, VA ও Dallas, TX ডেটাসেন্টারে হোস্টেড—মাল্টি-স্টেট US জিওলোকেশন (CA, FL, GA, IL, VA, TX ও আরও স্টেট) সহ ডেডিকেটেড স্ট্যাটিক রেসিডেন্সিয়াল IP।",
+        latency: "~178 ms",
+        status: "99.98% Uptime SLA",
+        footerLabel: "Tier-1 US Network",
+        mapTooltip: "Ashburn & Dallas (~178 ms)",
+      },
+    },
     mapX: "24%",
     mapY: "40%",
-    mapTooltip: "Ashburn & Dallas (~178 ms)",
     tooltipAlign: "-left-4 translate-x-0 sm:left-1/2 sm:-translate-x-1/2",
     dotColor: "bg-blue-600",
     pingColor: "bg-blue-500",
   },
   {
     id: "europe",
-    city: "Europe (UK · DE · FR)",
-    tag: "European ISP Hub",
     flags: ["uk", "de", "fr"],
-    role: "BT · Telekom · Orange Routing",
-    detail:
-      "লন্ডন, ফ্রাঙ্কফুর্ট ও প্যারিস রেসিডেন্সিয়াল নোড — AMS-IX ডিরেক্ট পিয়ারিংয়ে বাংলাদেশ থেকে লো-লেটেন্সি কানেকশন।",
-    latency: "~146 ms",
-    status: "99.99% Uptime SLA",
-    footerLabel: "AMS-IX Interconnect",
+    copy: {
+      en: {
+        city: "Europe (UK · DE · FR)",
+        tag: "European ISP Hub",
+        role: "BT · Telekom · Orange Routing",
+        detail:
+          "Residential nodes in London, Frankfurt and Paris — direct AMS-IX peering for low-latency connections from Bangladesh.",
+        latency: "~146 ms",
+        status: "99.99% Uptime SLA",
+        footerLabel: "AMS-IX Interconnect",
+        mapTooltip: "UK · DE · FR (~146 ms)",
+      },
+      bn: {
+        city: "Europe (UK · DE · FR)",
+        tag: "European ISP Hub",
+        role: "BT · Telekom · Orange Routing",
+        detail:
+          "লন্ডন, ফ্রাঙ্কফুর্ট ও প্যারিস রেসিডেন্সিয়াল নোড — AMS-IX ডিরেক্ট পিয়ারিংয়ে বাংলাদেশ থেকে লো-লেটেন্সি কানেকশন।",
+        latency: "~146 ms",
+        status: "99.99% Uptime SLA",
+        footerLabel: "AMS-IX Interconnect",
+        mapTooltip: "UK · DE · FR (~146 ms)",
+      },
+    },
     mapX: "49%",
     mapY: "32%",
-    mapTooltip: "UK · DE · FR (~146 ms)",
     tooltipAlign: "left-1/2 -translate-x-1/2",
     dotColor: "bg-indigo-600",
     pingColor: "bg-indigo-500",
   },
   {
     id: "dhaka",
-    city: "Bangladesh (Dhaka)",
-    tag: "Operations & BDIX Desk",
     flags: ["bd"],
-    role: "বনানী, ঢাকা ইঞ্জিনিয়ারিং ডেস্ক",
-    detail:
-      "রোড ১১, বনানী · ডিরেক্ট BDIX গেটওয়ে অপ্টিমাইজেশন এবং ২৪/৭ অন-সাইট বাংলাদেশি টেকনিক্যাল সাপোর্ট টিম।",
-    latency: "< 5 ms BDIX",
-    status: "গড়ে ৩ মিনিটে রিপ্লাই",
-    footerLabel: "Local Support Hub",
+    copy: {
+      en: {
+        city: "Bangladesh (Dhaka)",
+        tag: "Operations & BDIX Desk",
+        role: "Banani, Dhaka engineering desk",
+        detail:
+          "Road 11, Banani · direct BDIX gateway optimization plus a 24/7 on-site Bangladeshi technical support team.",
+        latency: "< 5 ms BDIX",
+        status: "Average 3-minute reply",
+        footerLabel: "Local Support Hub",
+        mapTooltip: "Dhaka BDIX (<5 ms)",
+      },
+      bn: {
+        city: "Bangladesh (Dhaka)",
+        tag: "Operations & BDIX Desk",
+        role: "বনানী, ঢাকা ইঞ্জিনিয়ারিং ডেস্ক",
+        detail:
+          "রোড ১১, বনানী · ডিরেক্ট BDIX গেটওয়ে অপ্টিমাইজেশন এবং ২৪/৭ অন-সাইট বাংলাদেশি টেকনিক্যাল সাপোর্ট টিম।",
+        latency: "< 5 ms BDIX",
+        status: "গড়ে ৩ মিনিটে রিপ্লাই",
+        footerLabel: "Local Support Hub",
+        mapTooltip: "Dhaka BDIX (<5 ms)",
+      },
+    },
     mapX: "71.5%",
     mapY: "46.5%",
-    mapTooltip: "Dhaka BDIX (<5 ms)",
     tooltipAlign:
       "-right-4 translate-x-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2",
     dotColor: "bg-emerald-600",
@@ -107,7 +158,52 @@ const LOCATIONS: NetworkLocation[] = [
   },
 ];
 
+const SECTION_COPY: Localized<{
+  eyebrow: string;
+  h2Top: string;
+  h2Highlight: string;
+  descPre: string;
+  descStrong: string;
+  descPost: string;
+  uptimeLabel: string;
+  pingLabel: string;
+  supportLabel: string;
+  statusCta: string;
+  mapAlt: string;
+}> = {
+  en: {
+    eyebrow: "Global Tier-1 Network",
+    h2Top: "Lag-Free From Dhaka",
+    h2Highlight: "Global ISP Network",
+    descPre: "Our",
+    descStrong: "Banani, Dhaka BDIX gateway",
+    descPost:
+      "connects directly to top-tier datacenters in the USA and Europe — so your RDP screen stays smooth and a local engineer is always one message away.",
+    uptimeLabel: "Uptime SLA",
+    pingLabel: "Dhaka → US ping",
+    supportLabel: "Banani support",
+    statusCta: "View live network status",
+    mapAlt: "primavps Global Tier-1 Network — USA, Europe & Dhaka BDIX Hub",
+  },
+  bn: {
+    eyebrow: "Global Tier-1 Network",
+    h2Top: "ঢাকা থেকে ল্যাগ-ফ্রি",
+    h2Highlight: "গ্লোবাল ISP নেটওয়ার্ক",
+    descPre: "আমেরিকা ও ইউরোপের শীর্ষ টিয়ার-১ ডাটা সেন্টারের সাথে আমাদের",
+    descStrong: "বনানী, ঢাকা BDIX গেটওয়ে",
+    descPost:
+      "সরাসরি যুক্ত—ফলে RDP স্ক্রিন থাকে স্মুথ, আর যেকোনো সমস্যায় পান তাৎক্ষণিক লোকাল ইঞ্জিনিয়ারিং সাপোর্ট।",
+    uptimeLabel: "আপটাইম SLA",
+    pingLabel: "ঢাকা → US পিং",
+    supportLabel: "বনানী সাপোর্ট",
+    statusCta: "লাইভ নেটওয়ার্ক স্ট্যাটাস দেখুন",
+    mapAlt: "primavps Global Tier-1 Network — USA, Europe & Dhaka BDIX Hub",
+  },
+};
+
 export function GlobalNetworkMap() {
+  const { language } = useLanguage();
+  const t = SECTION_COPY[language];
   const [activeLocation, setActiveLocation] = useState<LocationId>("usa");
 
   return (
@@ -125,22 +221,20 @@ export function GlobalNetworkMap() {
           {/* Left Column */}
           <Reveal className="lg:col-span-5">
             <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
-              Global Tier-1 Network
+              {t.eyebrow}
             </p>
 
-<h2 className="mt-2.5 font-display text-2xl font-extrabold leading-[1.2] tracking-tight text-slate-900 sm:text-4xl">
-  ঢাকা থেকে ল্যাগ-ফ্রি{" "}
-  <br />
-  <span className="text-blue-600">গ্লোবাল ISP নেটওয়ার্ক</span>
-</h2>
+            <h2 className="mt-2.5 font-display text-2xl font-extrabold leading-[1.2] tracking-tight text-slate-900 sm:text-4xl">
+              {t.h2Top} <br />
+              <span className="text-blue-600">{t.h2Highlight}</span>
+            </h2>
 
             <p className="mt-3.5 text-sm leading-relaxed text-slate-600 sm:mt-4 sm:text-base">
-              আমেরিকা ও ইউরোপের শীর্ষ টিয়ার-১ ডাটা সেন্টারের সাথে আমাদের{" "}
+              {t.descPre}{" "}
               <strong className="font-semibold text-slate-800">
-                বনানী, ঢাকা BDIX গেটওয়ে
+                {t.descStrong}
               </strong>{" "}
-              সরাসরি যুক্ত—ফলে RDP স্ক্রিন থাকে স্মুথ, আর যেকোনো সমস্যায় পান
-              তাৎক্ষণিক লোকাল ইঞ্জিনিয়ারিং সাপোর্ট।
+              {t.descPost}
             </p>
 
             {/* Compact Trust Metrics */}
@@ -150,7 +244,7 @@ export function GlobalNetworkMap() {
                   99.98%
                 </p>
                 <p className="mt-0.5 text-[10.5px] font-medium text-slate-500 sm:text-[11px]">
-                  আপটাইম SLA
+                  {t.uptimeLabel}
                 </p>
               </div>
               <div>
@@ -158,7 +252,7 @@ export function GlobalNetworkMap() {
                   &lt;180ms
                 </p>
                 <p className="mt-0.5 text-[10.5px] font-medium text-slate-500 sm:text-[11px]">
-                  ঢাকা → US পিং
+                  {t.pingLabel}
                 </p>
               </div>
               <div>
@@ -166,7 +260,7 @@ export function GlobalNetworkMap() {
                   24/7
                 </p>
                 <p className="mt-0.5 text-[10.5px] font-medium text-slate-500 sm:text-[11px]">
-                  বনানী সাপোর্ট
+                  {t.supportLabel}
                 </p>
               </div>
             </div>
@@ -177,7 +271,7 @@ export function GlobalNetworkMap() {
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 shadow-2xs transition-all hover:border-blue-600 hover:bg-blue-50/40 hover:text-blue-700 sm:px-5 sm:text-sm"
               >
                 <Activity size={15} className="text-emerald-600" />
-                <span>লাইভ নেটওয়ার্ক স্ট্যাটাস দেখুন</span>
+                <span>{t.statusCta}</span>
                 <ArrowRight size={14} />
               </Link>
             </div>
@@ -189,10 +283,10 @@ export function GlobalNetworkMap() {
               <div className="relative aspect-[16/9] w-full">
                 <Image
                   src="/world-map.webp"
-                  alt="primavps Global Tier-1 Network — USA, Europe & Dhaka BDIX Hub"
+                  alt={t.mapAlt}
                   fill
-                  sizes="(min-width: 1024px) 100vw, 55vw"
-                  priority
+                  sizes="(min-width: 1024px) 55vw, 100vw"
+                  loading="lazy"
                   className="select-none object-contain"
                 />
 
@@ -271,12 +365,13 @@ export function GlobalNetworkMap() {
                 {/* Primary Interactive Map Beacons */}
                 {LOCATIONS.map((loc) => {
                   const isActive = activeLocation === loc.id;
+                  const copy = loc.copy[language];
                   return (
                     <button
                       key={loc.id}
                       type="button"
                       onClick={() => setActiveLocation(loc.id)}
-                      aria-label={`Select ${loc.city}`}
+                      aria-label={`Select ${copy.city}`}
                       aria-pressed={isActive}
                       style={{ left: loc.mapX, top: loc.mapY }}
                       className="group absolute z-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer focus:outline-none"
@@ -310,7 +405,7 @@ export function GlobalNetworkMap() {
                             : "translate-y-1 bg-slate-900/90 text-white opacity-0 group-hover:translate-y-0 group-hover:opacity-100"
                         }`}
                       >
-                        {loc.mapTooltip}
+                        {copy.mapTooltip}
                       </span>
                     </button>
                   );
@@ -327,6 +422,7 @@ export function GlobalNetworkMap() {
         >
           {LOCATIONS.map((loc) => {
             const isSelected = activeLocation === loc.id;
+            const copy = loc.copy[language];
             return (
               <button
                 key={loc.id}
@@ -346,7 +442,7 @@ export function GlobalNetworkMap() {
                         <CountryFlag key={code} code={code} size={15} />
                       ))}
                     </span>
-                    <span className="truncate">{loc.city}</span>
+                    <span className="truncate">{copy.city}</span>
                   </span>
                   <span
                     className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[10.5px] font-bold sm:px-2.5 sm:text-[11px] ${
@@ -355,16 +451,16 @@ export function GlobalNetworkMap() {
                         : "bg-slate-100 text-slate-700"
                     }`}
                   >
-                    {loc.latency}
+                    {copy.latency}
                   </span>
                 </div>
 
                 <p className="mt-2.5 text-xs font-bold text-blue-700">
-                  {loc.role}
+                  {copy.role}
                 </p>
 
                 <p className="mt-1.5 flex-1 text-xs leading-relaxed text-slate-600">
-                  {loc.detail}
+                  {copy.detail}
                 </p>
 
                 <div className="mt-4 flex w-full items-center justify-between gap-2 border-t border-slate-100 pt-3 text-[11px]">
@@ -373,11 +469,11 @@ export function GlobalNetworkMap() {
                       size={13}
                       className="shrink-0 text-emerald-600"
                     />
-                    <span className="truncate">{loc.status}</span>
+                    <span className="truncate">{copy.status}</span>
                   </span>
                   <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] text-slate-400">
                     <MapPin size={11} />
-                    {loc.footerLabel}
+                    {copy.footerLabel}
                   </span>
                 </div>
               </button>

@@ -8,6 +8,8 @@ import {
   VisaLogo,
 } from "@/components/ui/PaymentLogos";
 import { COMPANY_INFO } from "@/lib/config/company";
+import type { Localized } from "@/lib/i18n";
+import { useLanguage } from "@/lib/language";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -21,49 +23,102 @@ import { FaXTwitter } from "react-icons/fa6";
 import { BrandLogo } from "../ui/BrandLogo";
 import { isFocusedOrPortalRoute } from "@/lib/config/routes";
 
-
-const FOOTER_COLUMNS = [
+const FOOTER_COLUMNS: {
+  title: Localized<string>;
+  links: { href: string; label: Localized<string> }[];
+}[] = [
   {
-    title: "Servers & Plans",
+    title: { en: "Servers & Plans", bn: "সার্ভার ও প্ল্যান" },
     links: [
-      { href: "/isp-vps", label: "Dedicated ISP VPS" },
-      { href: "/cloud-vps", label: "High-Speed Cloud VPS" },
-      { href: "/hot-deals", label: "Hot Deals & Offers" },
-      { href: "/resellers", label: "Reseller Program" },
-      { href: "/login", label: "Client Area Login" },
+      {
+        href: "/isp-vps",
+        label: { en: "Dedicated ISP VPS", bn: "ডেডিকেটেড ISP VPS" },
+      },
+      {
+        href: "/cloud-vps",
+        label: { en: "High-Speed Cloud VPS", bn: "হাই-স্পিড Cloud VPS" },
+      },
+      {
+        href: "/hot-deals",
+        label: { en: "Hot Deals & Offers", bn: "হট ডিল ও অফার" },
+      },
+      {
+        href: "/resellers",
+        label: { en: "Reseller Program", bn: "রিসেলার প্রোগ্রাম" },
+      },
+      { href: "/login", label: { en: "Client Area Login", bn: "ক্লায়েন্ট এরিয়া লগইন" } },
     ],
   },
   {
-    title: "Locations",
+    title: { en: "Locations", bn: "লোকেশন" },
     links: [
-      { href: "/isp-vps?country=us", label: "United States (AT&T / Comcast)" },
-      { href: "/isp-vps?country=uk", label: "United Kingdom (BT / Virgin)" },
-      { href: "/isp-vps?country=de", label: "Germany (Telekom)" },
-      { href: "/isp-vps?country=fr", label: "France (Orange / Free)" },
-      { href: "/status", label: "Network Status (99.98%)" },
+      {
+        href: "/isp-vps?country=us",
+        label: { en: "United States (AT&T / Comcast)", bn: "যুক্তরাষ্ট্র (AT&T / Comcast)" },
+      },
+      {
+        href: "/isp-vps?country=uk",
+        label: { en: "United Kingdom (BT / Virgin)", bn: "যুক্তরাজ্য (BT / Virgin)" },
+      },
+      {
+        href: "/isp-vps?country=de",
+        label: { en: "Germany (Telekom)", bn: "জার্মানি (Telekom)" },
+      },
+      {
+        href: "/isp-vps?country=fr",
+        label: { en: "France (Orange / Free)", bn: "ফ্রান্স (Orange / Free)" },
+      },
+      {
+        href: "/status",
+        label: { en: "Network Status (99.98%)", bn: "নেটওয়ার্ক স্ট্যাটাস (৯৯.৯৮%)" },
+      },
     ],
   },
   {
-    title: "Free Tools",
+    title: { en: "Free Tools", bn: "ফ্রি টুলস" },
     links: [
-      { href: "/tools/ip-checker", label: "IP Risk Checker" },
-      { href: "/tools/webrtc-test", label: "WebRTC Leak Test" },
-      { href: "/tools/looking-glass", label: "Looking Glass Ping" },
-      { href: "/blog", label: "Guides & Tutorials" },
+      {
+        href: "/tools/ip-checker",
+        label: { en: "IP Risk Checker", bn: "IP রিস্ক চেকার" },
+      },
+      {
+        href: "/tools/webrtc-test",
+        label: { en: "WebRTC Leak Test", bn: "WebRTC লিক টেস্ট" },
+      },
+      {
+        href: "/tools/looking-glass",
+        label: { en: "Looking Glass Ping", bn: "লুকিং গ্লাস পিং" },
+      },
+      {
+        href: "/blog",
+        label: { en: "Guides & Tutorials", bn: "গাইড ও টিউটোরিয়াল" },
+      },
     ],
   },
   {
-    title: "Company",
+    title: { en: "Company", bn: "কোম্পানি" },
     links: [
-      { href: "/about", label: "About Us" },
-      { href: "/contact", label: "Contact Support" },
-      { href: "/terms", label: "Terms & Conditions" },
-      { href: "/privacy-policy", label: "Privacy Policy" },
-      { href: "/refund-policy", label: "Refund & Return Policy" },
-      { href: "/terms#aup", label: "Report Abuse / AUP" },
+      { href: "/about", label: { en: "About Us", bn: "আমাদের সম্পর্কে" } },
+      {
+        href: "/contact",
+        label: { en: "Contact Support", bn: "সাপোর্টে যোগাযোগ" },
+      },
+      { href: "/terms", label: { en: "Terms & Conditions", bn: "শর্তাবলী" } },
+      {
+        href: "/privacy-policy",
+        label: { en: "Privacy Policy", bn: "প্রাইভেসি পলিসি" },
+      },
+      {
+        href: "/refund-policy",
+        label: { en: "Refund & Return Policy", bn: "রিফান্ড ও রিটার্ন পলিসি" },
+      },
+      {
+        href: "/terms#aup",
+        label: { en: "Report Abuse / AUP", bn: "অ্যাবিউজ রিপোর্ট / AUP" },
+      },
     ],
   },
-] as const;
+];
 
 const SOCIAL_LINKS = [
   {
@@ -107,53 +162,105 @@ const PAYMENT_BADGES = [
   },
 ];
 
+const SECTION_COPY: Localized<{
+  ctaHeading: string;
+  ctaBody: string;
+  ctaPrimary: string;
+  ctaWhatsapp: string;
+  brandBlurb: string;
+  legalLinks: { href: string; label: string }[];
+  credentialsLabel: string;
+  tradeLicense: string;
+  dbid: string;
+  copyrightTail: string;
+}> = {
+  en: {
+    ctaHeading: "Ready to start with a clean Residential ISP VPS?",
+    ctaBody:
+      "Pay with bKash or Nagad — your dedicated Windows 11 RDP is ready in 90 seconds.",
+    ctaPrimary: "View plans",
+    ctaWhatsapp: "WhatsApp support",
+    brandBlurb:
+      "Dedicated US, UK, DE & FR static residential ISP and high-speed cloud servers. Instant delivery with local bKash, Nagad & card payments.",
+    legalLinks: [
+      { href: "/terms", label: "Terms" },
+      { href: "/privacy-policy", label: "Privacy" },
+      { href: "/refund-policy", label: "Refund Policy" },
+      { href: "/terms#aup", label: "AUP" },
+    ],
+    credentialsLabel: "Verified Registered Business (Bangladesh)",
+    tradeLicense: "Trade License",
+    dbid: "DBID",
+    copyrightTail: "All rights reserved.",
+  },
+  bn: {
+    ctaHeading: "ক্লিন রেসিডেন্সিয়াল ISP VPS নিয়ে কাজ শুরু করতে প্রস্তুত?",
+    ctaBody:
+      "বিকাশ বা নগদে পেমেন্ট করুন—৯০ সেকেন্ডেই আপনার ডেডিকেটেড Windows 11 RDP রেডি।",
+    ctaPrimary: "প্ল্যান দেখুন",
+    ctaWhatsapp: "WhatsApp সাপোর্ট",
+    brandBlurb:
+      "US, UK, DE ও FR-এর ডেডিকেটেড স্ট্যাটিক রেসিডেন্সিয়াল ISP এবং হাই-স্পিড ক্লাউড সার্ভার। বিকাশ, নগদ ও কার্ড পেমেন্টে ইনস্ট্যান্ট ডেলিভারি।",
+    legalLinks: [
+      { href: "/terms", label: "শর্তাবলী" },
+      { href: "/privacy-policy", label: "প্রাইভেসি" },
+      { href: "/refund-policy", label: "রিফান্ড পলিসি" },
+      { href: "/terms#aup", label: "AUP" },
+    ],
+    credentialsLabel: "ভেরিফাইড নিবন্ধিত ব্যবসা (বাংলাদেশ)",
+    tradeLicense: "ট্রেড লাইসেন্স",
+    dbid: "DBID",
+    copyrightTail: "সর্বস্বত্ব সংরক্ষিত।",
+  },
+};
 
 export function Footer() {
   const pathname = usePathname();
-// Auth, Checkout এবং Dashboard-এ কোনো মার্কেটিং ফুটার দেখাবে না
+  const { language } = useLanguage();
+  const t = SECTION_COPY[language];
+  // Auth, Checkout এবং Dashboard-এ কোনো মার্কেটিং ফুটার দেখাবে না
   if (isFocusedOrPortalRoute(pathname)) return null;
 
   return (
     <>
       {/* ─── Pre-Footer CTA Strip (Hidden on Auth/Checkout) ─── */}
-        <section className="bg-white py-10 sm:py-14">
-          <div className="shell">
-            <div className="flex flex-col justify-between gap-5 rounded-2xl border border-blue-100 bg-gradient-to-r from-[#eff5ff] via-[#f4f8ff] to-[#eaf2ff] px-6 py-6 sm:px-8 lg:flex-row lg:items-center">
-              <div>
-                <h2 className="font-display text-lg font-extrabold text-slate-900 sm:text-xl">
-                  ক্লিন রেসিডেন্সিয়াল ISP VPS নিয়ে কাজ শুরু করতে প্রস্তুত?
-                </h2>
-                <p className="mt-1 text-xs text-slate-600 sm:text-sm">
-                  বিকাশ বা নগদে পেমেন্ট করুন—৯০ সেকেন্ডেই আপনার ডেডিকেটেড
-                  Windows 11 RDP রেডি।
-                </p>
-              </div>
+      <section className="bg-white py-10 sm:py-14">
+        <div className="shell">
+          <div className="flex flex-col justify-between gap-5 rounded-2xl border border-blue-100 bg-gradient-to-r from-[#eff5ff] via-[#f4f8ff] to-[#eaf2ff] px-6 py-6 sm:px-8 lg:flex-row lg:items-center">
+            <div>
+              <h2 className="font-display text-lg font-extrabold text-slate-900 sm:text-xl">
+                {t.ctaHeading}
+              </h2>
+              <p className="mt-1 text-xs text-slate-600 sm:text-sm">
+                {t.ctaBody}
+              </p>
+            </div>
 
-              <div className="flex shrink-0 flex-wrap items-center gap-2.5 sm:gap-3">
-                <Link
-                  href="/isp-vps"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-xs transition-all hover:bg-blue-700 active:scale-95 sm:text-sm"
-                >
-                  <span>প্ল্যান দেখুন</span>
-                  <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-                <a
-                  href={COMPANY_INFO.contact.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4.5 py-2.5 text-xs font-bold text-slate-700 shadow-2xs transition-colors hover:border-slate-400 hover:bg-slate-50 active:scale-95 sm:text-sm"
-                >
-                  <FaWhatsapp
-                    size={15}
-                    className="text-emerald-600"
-                    aria-hidden="true"
-                  />
-                  <span>WhatsApp সাপোর্ট</span>
-                </a>
-              </div>
+            <div className="flex shrink-0 flex-wrap items-center gap-2.5 sm:gap-3">
+              <Link
+                href="/isp-vps"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-xs transition-all hover:bg-blue-700 active:scale-95 sm:text-sm"
+              >
+                <span>{t.ctaPrimary}</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+              <a
+                href={COMPANY_INFO.contact.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4.5 py-2.5 text-xs font-bold text-slate-700 shadow-2xs transition-colors hover:border-slate-400 hover:bg-slate-50 active:scale-95 sm:text-sm"
+              >
+                <FaWhatsapp
+                  size={15}
+                  className="text-emerald-600"
+                  aria-hidden="true"
+                />
+                <span>{t.ctaWhatsapp}</span>
+              </a>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
       {/* ─── Enterprise 3-Tier Dark Footer ─── */}
       <footer className="border-t border-white/10 bg-[#060913] text-slate-400">
@@ -171,9 +278,7 @@ export function Footer() {
               </Link>
 
               <p className="max-w-xs text-[13px] leading-relaxed text-slate-400">
-                Dedicated US, UK, DE &amp; FR static residential ISP and
-                high-speed cloud servers. Instant delivery with local bKash,
-                Nagad &amp; card payments.
+                {t.brandBlurb}
               </p>
 
               {/* Clean Monochrome Contact List (Zero Badge Clutter) */}
@@ -184,7 +289,11 @@ export function Footer() {
                     className="mt-0.5 shrink-0 text-slate-500"
                     aria-hidden="true"
                   />
-                  <span>{COMPANY_INFO.address.fullEn}</span>
+                  <span>
+                    {language === "bn"
+                      ? COMPANY_INFO.address.fullBn
+                      : COMPANY_INFO.address.fullEn}
+                  </span>
                 </p>
                 <p className="flex items-center gap-2.5">
                   <Phone
@@ -245,9 +354,9 @@ export function Footer() {
             {/* 4 Balanced Navigation Columns (8 cols) */}
             <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
               {FOOTER_COLUMNS.map((column) => (
-                <nav key={column.title} aria-label={column.title}>
+                <nav key={column.title.en} aria-label={column.title[language]}>
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
-                    {column.title}
+                    {column.title[language]}
                   </h3>
                   <ul className="mt-4 space-y-2.5 text-[13px]">
                     {column.links.map((link) => (
@@ -256,7 +365,7 @@ export function Footer() {
                           href={link.href}
                           className="text-slate-400 transition-colors hover:text-white"
                         >
-                          {link.label}
+                          {link.label[language]}
                         </Link>
                       </li>
                     ))}
@@ -271,18 +380,18 @@ export function Footer() {
             {/* Left: Official Business Credentials */}
             <div>
               <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
-                Verified Registered Business (Bangladesh)
+                {t.credentialsLabel}
               </p>
               <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-300">
                 <span>
-                  Trade License:{" "}
+                  {t.tradeLicense}:{" "}
                   <strong className="font-mono font-semibold text-white">
                     {COMPANY_INFO.tradeLicenseNo}
                   </strong>
                 </span>
                 <span className="hidden h-3 w-px bg-white/15 sm:inline-block" />
                 <span>
-                  DBID:{" "}
+                  {t.dbid}:{" "}
                   <strong className="font-mono font-semibold text-white">
                     {COMPANY_INFO.dbidNo}
                   </strong>
@@ -307,35 +416,23 @@ export function Footer() {
           {/* ── TIER 3: Clean Legal & Copyright Bottom Bar ── */}
           <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
             <p className="text-center sm:text-left">
-              © {new Date().getFullYear()} {COMPANY_INFO.legalNameEn} (
-              {COMPANY_INFO.brandName}). All rights reserved.
+              © {new Date().getFullYear()}{" "}
+              {language === "bn"
+                ? COMPANY_INFO.legalNameBn
+                : COMPANY_INFO.legalNameEn}{" "}
+              ({COMPANY_INFO.brandName}). {t.copyrightTail}
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-              <Link
-                href="/terms"
-                className="transition-colors hover:text-white"
-              >
-                Terms
-              </Link>
-              <Link
-                href="/privacy-policy"
-                className="transition-colors hover:text-white"
-              >
-                Privacy
-              </Link>
-              <Link
-                href="/refund-policy"
-                className="transition-colors hover:text-white"
-              >
-                Refund Policy
-              </Link>
-              <Link
-                href="/terms#aup"
-                className="transition-colors hover:text-white"
-              >
-                AUP
-              </Link>
+              {t.legalLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="transition-colors hover:text-white"
+                >
+                  {link.label}
+                </Link>
+              ))}
             </div>
           </div>
         </div>

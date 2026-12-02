@@ -1,4 +1,6 @@
 import { BLOG_POSTS } from "@/lib/data/blog";
+import { HOME_FAQS, type HomeFaq } from "@/lib/data/faqs";
+import type { Localized } from "@/lib/i18n";
 import { ISP_PLANS } from "@/lib/data/plans";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
@@ -68,14 +70,20 @@ export function siteGraphSchema() {
   };
 }
 
-export function faqSchema(items: { q: string; a: string }[]) {
+type FaqSchemaItem = HomeFaq | { q: string; a: string };
+
+function pickEnglish(value: string | Localized<string>) {
+  return typeof value === "string" ? value : value.en;
+}
+
+export function faqSchema(items: FaqSchemaItem[] = HOME_FAQS) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: items.map((item) => ({
       "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
+      name: pickEnglish(item.q),
+      acceptedAnswer: { "@type": "Answer", text: pickEnglish(item.a) },
     })),
   };
 }

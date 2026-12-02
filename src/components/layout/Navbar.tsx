@@ -1,6 +1,7 @@
 "use client";
 
 import type { NavbarUser } from "@/lib/auth/session";
+import type { Localized } from "@/lib/i18n";
 import { useLanguage } from "@/lib/language";
 import {
   ArrowRight,
@@ -34,9 +35,99 @@ import { UserMenu } from "./UserMenu";
 const AUTH_ROUTES = ["/login", "/register"];
 const HIDE_DOCK_ROUTES = ["/login", "/register", "/checkout"];
 
+const NAV_CHROME_COPY: Localized<{
+  adminPanel: string;
+  resellerPortal: string;
+  dashboard: string;
+  clientLogin: string;
+  deployCta: string;
+  goTo: string;
+  home: string;
+  servers: string;
+  tools: string;
+  more: string;
+  mobileNavLabel: string;
+  switchLanguage: string;
+  signIn: string;
+  toggleMenu: string;
+  primaryNavLabel: string;
+  hotDeals: string;
+  hotDealsBanner: string;
+  save10: string;
+  ispServersHeading: string;
+  freeToolsHeading: string;
+  serverLocations: string;
+  allServicesTools: string;
+  closeMenu: string;
+  aboutUs: string;
+  contactUs: string;
+  network: string;
+  guides: string;
+}> = {
+  en: {
+    adminPanel: "Admin Panel",
+    resellerPortal: "Reseller Portal",
+    dashboard: "Dashboard",
+    clientLogin: "Client Login",
+    deployCta: "Deploy Clean VPS",
+    goTo: "Go to",
+    home: "Home",
+    servers: "Servers",
+    tools: "Tools",
+    more: "More",
+    mobileNavLabel: "Mobile bottom navigation",
+    switchLanguage: "Switch to Bengali",
+    signIn: "Sign in",
+    toggleMenu: "Toggle navigation menu",
+    primaryNavLabel: "Primary navigation",
+    hotDeals: "Hot Deals",
+    hotDealsBanner: "Hot Deals & Offers",
+    save10: "SAVE 10%",
+    ispServersHeading: "ISP & VPS Servers",
+    freeToolsHeading: "Free Tools",
+    serverLocations: "Server Locations",
+    allServicesTools: "All services and tools",
+    closeMenu: "Close menu",
+    aboutUs: "About Us",
+    contactUs: "Contact Us",
+    network: "Network",
+    guides: "Guides",
+  },
+  bn: {
+    adminPanel: "অ্যাডমিন প্যানেল",
+    resellerPortal: "রিসেলার পোর্টাল",
+    dashboard: "ড্যাশবোর্ড",
+    clientLogin: "ক্লায়েন্ট লগইন",
+    deployCta: "ক্লিন VPS নিন",
+    goTo: "যান",
+    home: "হোম",
+    servers: "সার্ভার",
+    tools: "টুলস",
+    more: "আরও",
+    mobileNavLabel: "মোবাইল বটম নেভিগেশন",
+    switchLanguage: "English-এ সুইচ করুন",
+    signIn: "সাইন ইন",
+    toggleMenu: "নেভিগেশন মেনু টগল করুন",
+    primaryNavLabel: "প্রাইমারি নেভিগেশন",
+    hotDeals: "হট ডিল",
+    hotDealsBanner: "হট ডিল ও অফার",
+    save10: "১০% ছাড়",
+    ispServersHeading: "ISP ও VPS সার্ভার",
+    freeToolsHeading: "ফ্রি টুলস",
+    serverLocations: "সার্ভার লোকেশন",
+    allServicesTools: "সব সার্ভিস ও টুলস",
+    closeMenu: "মেনু বন্ধ করুন",
+    aboutUs: "আমাদের সম্পর্কে",
+    contactUs: "যোগাযোগ করুন",
+    network: "নেটওয়ার্ক",
+    guides: "গাইড",
+  },
+};
+
 export function Navbar({ user }: { user?: NavbarUser | null }) {
   const pathname = usePathname();
   const { language, setLanguage } = useLanguage();
+  const t = NAV_CHROME_COPY[language];
   const [menuState, setMenuState] = useState<{
     pathname: string;
     openMenu: string | null;
@@ -53,10 +144,10 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
       ? "/reseller-portal"
       : "/dashboard";
   const portalLabel = isAdmin
-    ? "Admin Panel"
+    ? t.adminPanel
     : isReseller
-      ? "Reseller Portal"
-      : "Dashboard";
+      ? t.resellerPortal
+      : t.dashboard;
 
   const openMenu = menuState.pathname === pathname ? menuState.openMenu : null;
   const mobileSheetOpen =
@@ -215,18 +306,18 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-[13.5px] font-semibold text-slate-900 transition-colors group-hover:text-blue-700">
-              {item.title}
+              {item.title[language]}
             </span>
             {item.badge && (
               <span
                 className={`rounded-[4px] px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${BADGE_TONE_CLASSES[item.badge.tone]}`}
               >
-                {item.badge.label}
+                {item.badge.label[language]}
               </span>
             )}
           </div>
           <span className="mt-0.5 block text-xs leading-snug text-slate-500">
-            {item.desc}
+            {item.desc[language]}
           </span>
         </div>
       </>
@@ -239,7 +330,7 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
     if (item.action === "open-chat") {
       return (
         <button
-          key={item.title}
+          key={item.title.en}
           type="button"
           role="menuitem"
           onClick={handleOpenChat}
@@ -253,7 +344,7 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
     if (item.external) {
       return (
         <a
-          key={item.title}
+          key={item.title.en}
           href={item.href}
           target="_blank"
           rel="noopener noreferrer"
@@ -268,7 +359,7 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
 
     return (
       <Link
-        key={item.title}
+        key={item.title.en}
         href={item.href || "/"}
         role="menuitem"
         onClick={closeAll}
@@ -435,7 +526,7 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
                 type="button"
                 onClick={() => setLanguage(language === "en" ? "bn" : "en")}
                 className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[6px] border border-slate-200/90 bg-slate-50/90 px-2.5 py-1.5 text-[11px] font-bold text-slate-700 transition-transform active:scale-95"
-                aria-label={`Switch to ${language === "en" ? "Bengali" : "English"}`}
+                aria-label={t.switchLanguage}
               >
                 <CountryFlag
                   code={language === "en" ? "us" : "bd"}
@@ -454,7 +545,7 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
                   onClick={closeAll}
                   className="whitespace-nowrap rounded-[6px] border border-slate-200/90 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-800 transition-transform active:scale-95"
                 >
-                  Sign in
+                  {t.signIn}
                 </Link>
               )
             )}
@@ -463,7 +554,7 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
               type="button"
               onClick={() => setMobileSheetOpen((prev) => !prev)}
               aria-expanded={mobileSheetOpen}
-              aria-label="Toggle navigation menu"
+              aria-label={t.toggleMenu}
               className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-50"
             >
               {mobileSheetOpen ? <X size={18} /> : <Menu size={18} />}
@@ -477,7 +568,7 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
           <div className="shell flex h-10 items-center justify-between gap-4 2xl:h-12">
             <nav
               className="flex items-center gap-1 2xl:gap-1.5"
-              aria-label="Primary navigation"
+              aria-label={t.primaryNavLabel}
             >
               {NAV_CATEGORIES.map((cat) => {
                 const hasMenu = Boolean(cat.columns?.length);
@@ -508,7 +599,7 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
                         className={isActive ? "text-blue-600" : "text-blue-500/80"}
                         aria-hidden="true"
                       />
-                      <span>{cat.label}</span>
+                      <span>{cat.label[language]}</span>
                       {isActive && (
                         <span
                           aria-hidden="true"
@@ -540,7 +631,7 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
                         }
                         aria-hidden="true"
                       />
-                      <span>{cat.label}</span>
+                      <span>{cat.label[language]}</span>
                       <ChevronDown
                         size={13}
                         aria-hidden="true"
@@ -576,12 +667,12 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
                           <div className="grid grid-cols-2 divide-x divide-slate-100">
                             {cat.columns.map((col, colIdx) => (
                               <div
-                                key={col.heading}
+                                key={col.heading.en}
                                 className={colIdx > 0 ? "pl-5" : "pr-5"}
                               >
                                 <div className="mb-2.5 border-b border-slate-100 pb-2">
                                   <span className="inline-block border-l-2 border-blue-600 pl-2 text-[11px] font-bold uppercase tracking-wider text-blue-600">
-                                    {col.heading}
+                                    {col.heading[language]}
                                   </span>
                                 </div>
                                 <div className="space-y-1">
@@ -615,7 +706,7 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
                 }`}
               >
                 <MapPin size={15} className="shrink-0" aria-hidden="true" />
-                <span>Server Locations</span>
+                <span>{t.serverLocations}</span>
               </Link>
             </div>
           </div>
@@ -631,20 +722,20 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="All services and tools"
+            aria-label={t.allServicesTools}
             className="fixed inset-x-3 bottom-24 z-50 max-h-[75dvh] overflow-y-auto rounded-3xl border border-white/80 bg-white/95 p-4 shadow-[0_20px_50px_rgba(15,23,42,0.18)] backdrop-blur-2xl md:inset-x-auto md:top-20 md:right-6 md:bottom-auto md:w-[380px]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Sheet Header */}
             <div className="flex items-center justify-between border-b border-slate-200/60 pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                All Services &amp; Tools
+                {t.allServicesTools}
               </span>
               <button
                 type="button"
                 onClick={() => setMobileSheetOpen(false)}
                 className="grid size-7 cursor-pointer place-items-center rounded-full bg-slate-200/70 text-slate-700"
-                aria-label="Close menu"
+                aria-label={t.closeMenu}
               >
                 <X size={15} />
               </button>
@@ -659,7 +750,7 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
                   className="flex items-center justify-center gap-1.5 rounded-[6px] bg-blue-600 px-3 py-2 text-xs font-bold text-white"
                 >
                   <User size={14} aria-hidden="true" />
-                  <span>{user ? portalLabel : "Client Login"}</span>
+                  <span>{user ? portalLabel : t.clientLogin}</span>
                 </Link>
                 <Link
                   href="/hot-deals"
@@ -671,7 +762,7 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
                     className="shrink-0 fill-red-500 text-red-500"
                     aria-hidden="true"
                   />
-                  <span>Hot Deals</span>
+                  <span>{t.hotDeals}</span>
                 </Link>
               </div>
 
@@ -687,24 +778,24 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
                     className="text-rose-600"
                     aria-hidden="true"
                   />
-                  Hot Deals &amp; Offers
+                  {t.hotDealsBanner}
                 </span>
                 <span className="rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-extrabold text-white">
-                  SAVE 10%
+                  {t.save10}
                 </span>
               </Link>
 
               {/* ISP & VPS Grid */}
               <div>
                 <p className="px-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  ISP &amp; VPS Servers
+                  {t.ispServersHeading}
                 </p>
                 <div className="mt-1.5 grid grid-cols-1 gap-1.5">
                   {FLAT_SERVER_LINKS.filter(
                     (i) => i.href !== "/hot-deals",
                   ).map((item) => (
                     <Link
-                      key={item.title}
+                      key={item.title.en}
                       href={item.href || "/"}
                       onClick={closeAll}
                       className="flex items-center gap-3 rounded-2xl border border-slate-200/50 bg-white/80 p-2.5 transition-transform active:scale-[0.99]"
@@ -714,10 +805,10 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
                       </span>
                       <div className="min-w-0 flex-1">
                         <p className="text-xs font-bold text-slate-900">
-                          {item.title}
+                          {item.title[language]}
                         </p>
                         <p className="truncate text-[11px] text-slate-500">
-                          {item.desc}
+                          {item.desc[language]}
                         </p>
                       </div>
                     </Link>
@@ -728,12 +819,12 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
               {/* Free Tools */}
               <div>
                 <p className="px-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  Free Tools
+                  {t.freeToolsHeading}
                 </p>
                 <div className="mt-1.5 grid grid-cols-2 gap-1.5">
                   {FLAT_TOOL_LINKS.map((item) => (
                     <Link
-                      key={item.title}
+                      key={item.title.en}
                       href={item.href || "/"}
                       onClick={closeAll}
                       className="flex items-center gap-2 rounded-2xl border border-slate-200/50 bg-white/80 p-2.5 transition-transform active:scale-95"
@@ -744,7 +835,7 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
                         aria-hidden="true"
                       />
                       <span className="truncate text-[11px] font-semibold text-slate-800">
-                        {item.title}
+                        {item.title[language]}
                       </span>
                     </Link>
                   ))}
@@ -754,19 +845,19 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
               {/* Bottom Quick Links */}
               <div className="flex flex-wrap items-center justify-around gap-y-2 border-t border-slate-200/60 pt-3 text-xs font-semibold text-slate-600">
                 <Link href="/about" onClick={closeAll}>
-                  About Us
+                  {t.aboutUs}
                 </Link>
                 <span className="text-slate-300">•</span>
                 <Link href="/contact" onClick={closeAll}>
-                  Contact Us
+                  {t.contactUs}
                 </Link>
                 <span className="text-slate-300">•</span>
                 <Link href="/status" onClick={closeAll}>
-                  Network
+                  {t.network}
                 </Link>
                 <span className="text-slate-300">•</span>
                 <Link href="/blog" onClick={closeAll}>
-                  Guides
+                  {t.guides}
                 </Link>
               </div>
             </div>
@@ -787,7 +878,9 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
                 isReseller ? "bg-indigo-600" : "bg-blue-600"
               }`}
             />
-            <span>{user ? `Go to ${portalLabel}` : "Deploy Clean VPS"}</span>
+            <span>
+              {user ? `${t.goTo} ${portalLabel}` : t.deployCta}
+            </span>
             <ArrowRight
               size={11}
               className={isReseller ? "text-indigo-600" : "text-blue-600"}
@@ -796,7 +889,7 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
           </Link>
 
           <nav
-            aria-label="Mobile bottom navigation"
+            aria-label={t.mobileNavLabel}
             className="pointer-events-auto flex w-full max-w-[350px] items-center justify-between rounded-full border border-white/80 bg-white/85 p-1.5 shadow-[0_12px_36px_rgba(15,23,42,0.14)] backdrop-blur-2xl"
           >
             <Link
@@ -810,7 +903,7 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
               }`}
             >
               <Home size={18} strokeWidth={isHomeActive ? 2.4 : 1.9} />
-              <span>Home</span>
+              <span>{t.home}</span>
             </Link>
 
             <Link
@@ -824,7 +917,7 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
               }`}
             >
               <Server size={18} strokeWidth={isServersActive ? 2.4 : 1.9} />
-              <span>Servers</span>
+              <span>{t.servers}</span>
             </Link>
 
             <Link
@@ -838,7 +931,7 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
               }`}
             >
               <Wrench size={18} strokeWidth={isToolsActive ? 2.4 : 1.9} />
-              <span>Tools</span>
+              <span>{t.tools}</span>
             </Link>
 
             <button
@@ -855,7 +948,7 @@ export function Navbar({ user }: { user?: NavbarUser | null }) {
                 size={18}
                 strokeWidth={mobileSheetOpen ? 2.4 : 1.9}
               />
-              <span>More</span>
+              <span>{t.more}</span>
             </button>
           </nav>
         </div>

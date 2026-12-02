@@ -7,7 +7,9 @@ import {
   type ReactNode,
 } from "react";
 
-export type Language = "en" | "bn";
+import type { Language } from "@/lib/i18n";
+
+export type { Language };
 
 interface LanguageContextType {
   language: Language;

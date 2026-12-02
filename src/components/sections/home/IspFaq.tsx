@@ -2,11 +2,38 @@
 
 import { Reveal } from "@/components/ui/reveal";
 import { HOME_FAQS as FAQS } from "@/lib/data/faqs";
+import { useLanguage } from "@/lib/language";
+import type { Localized } from "@/lib/i18n";
 import { ChevronDown, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
+const SECTION_COPY: Localized<{
+  eyebrow: string;
+  heading: string;
+  desc: string;
+  chatCta: string;
+  otherCta: string;
+}> = {
+  en: {
+    eyebrow: "What to know before you buy",
+    heading: "Frequently asked questions",
+    desc: "If your question is not answered here, our Banani engineering team replies on live chat and WhatsApp in about 3 minutes.",
+    chatCta: "Ask on live chat",
+    otherCta: "Other ways to reach us",
+  },
+  bn: {
+    eyebrow: "কেনার আগে যা জানা জরুরি",
+    heading: "সাধারণ প্রশ্নোত্তর",
+    desc: "আপনার প্রশ্নের উত্তর এখানে না পেলে আমাদের বনানী ইঞ্জিনিয়ারিং টিম লাইভ চ্যাট ও WhatsApp-এ গড়ে ৩ মিনিটে সাড়া দেয়।",
+    chatCta: "লাইভ চ্যাটে প্রশ্ন করুন",
+    otherCta: "অন্যান্য মাধ্যম",
+  },
+};
+
 export function IspFaq() {
+  const { language } = useLanguage();
+  const t = SECTION_COPY[language];
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -18,14 +45,13 @@ export function IspFaq() {
         {/* Left: Header & CTAs */}
         <Reveal className="lg:sticky lg:top-28">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
-            কেনার আগে যা জানা জরুরি
+            {t.eyebrow}
           </p>
           <h2 className="mt-2 font-display text-2xl font-extrabold leading-[1.2] tracking-tight text-slate-900 sm:text-4xl">
-            সাধারণ প্রশ্নোত্তর
+            {t.heading}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-            আপনার প্রশ্নের উত্তর এখানে না পেলে আমাদের বনানী ইঞ্জিনিয়ারিং টিম
-            লাইভ চ্যাট ও WhatsApp-এ গড়ে ৩ মিনিটে সাড়া দেয়।
+            {t.desc}
           </p>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -35,13 +61,13 @@ export function IspFaq() {
               className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-xs font-bold text-white shadow-sm transition-colors hover:bg-blue-700 active:scale-[0.98]"
             >
               <MessageCircle size={15} />
-              <span>লাইভ চ্যাটে প্রশ্ন করুন</span>
+              <span>{t.chatCta}</span>
             </button>
             <Link
               href="/contact"
               className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-xs font-bold text-slate-700 shadow-2xs transition-colors hover:border-slate-400 hover:bg-slate-50"
             >
-              অন্যান্য মাধ্যম
+              {t.otherCta}
             </Link>
           </div>
         </Reveal>
@@ -54,7 +80,7 @@ export function IspFaq() {
           {FAQS.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
-              <div key={faq.q} className="py-4 first:pt-0 last:pb-0">
+              <div key={faq.q.en} className="py-4 first:pt-0 last:pb-0">
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
@@ -71,7 +97,7 @@ export function IspFaq() {
                     >
                       {index + 1}
                     </span>
-                    <span className="leading-snug">{faq.q}</span>
+                    <span className="leading-snug">{faq.q[language]}</span>
                   </span>
                   <ChevronDown
                     size={17}
@@ -91,7 +117,7 @@ export function IspFaq() {
                 >
                   <div className="overflow-hidden">
                     <p className="pt-3 pl-8 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                      {faq.a}
+                      {faq.a[language]}
                     </p>
                   </div>
                 </div>

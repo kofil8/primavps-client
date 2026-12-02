@@ -1,4 +1,5 @@
 import { COMPANY_INFO } from "@/lib/config/company";
+import type { Localized } from "@/lib/i18n";
 import {
   Activity,
   BookOpen,
@@ -23,26 +24,26 @@ import { FaLinux, FaWhatsapp, FaWindows } from "react-icons/fa";
 export type BadgeTone = "amber" | "rose" | "emerald" | "blue";
 
 export interface MegaMenuItem {
-  title: string;
-  desc: string;
+  title: Localized<string>;
+  desc: Localized<string>;
   href?: string;
   external?: boolean;
   action?: "open-chat";
   icon: ComponentType<{ size?: number; className?: string }>;
   badge?: {
-    label: string;
+    label: Localized<string>;
     tone: BadgeTone;
   };
 }
 
 export interface MegaMenuColumn {
-  heading: string;
+  heading: Localized<string>;
   items: MegaMenuItem[];
 }
 
 export interface NavCategory {
   id: string;
-  label: string;
+  label: Localized<string>;
   icon: ComponentType<{ size?: number; className?: string }>;
   href?: string;
   align?: "left" | "center" | "right";
@@ -59,63 +60,81 @@ export const BADGE_TONE_CLASSES: Record<BadgeTone, string> = {
 export const NAV_CATEGORIES: NavCategory[] = [
   {
     id: "home",
-    label: "Home",
+    label: { en: "Home", bn: "হোম" },
     icon: Home,
     href: "/",
   },
   {
     id: "servers",
-    label: "ISP & VPS",
+    label: { en: "ISP & VPS", bn: "ISP ও VPS" },
     icon: Cloud,
     align: "left",
     columns: [
       {
-        heading: "Residential & Survey",
+        heading: { en: "Residential & Survey", bn: "রেসিডেন্সিয়াল ও সার্ভে" },
         items: [
           {
-            title: "Residential ISP VPS",
-            desc: "Static US/UK/EU home broadband IPs",
+            title: { en: "Residential ISP VPS", bn: "রেসিডেন্সিয়াল ISP VPS" },
+            desc: {
+              en: "Static US/UK/EU home broadband IPs",
+              bn: "স্ট্যাটিক US/UK/EU হোম ব্রডব্যান্ড IP",
+            },
             href: "/isp-vps",
             icon: Home,
-            badge: { label: "Popular", tone: "amber" },
+            badge: { label: { en: "Popular", bn: "জনপ্রিয়" }, tone: "amber" },
           },
           {
-            title: "Survey & QA VPS",
-            desc: "Pre-screened IPQS 0–5 low-fraud servers",
+            title: { en: "Survey & QA VPS", bn: "সার্ভে ও QA VPS" },
+            desc: {
+              en: "Pre-screened IPQS 0–5 low-fraud servers",
+              bn: "প্রি-স্ক্রিনড IPQS ০–৫ লো-ফ্রড সার্ভার",
+            },
             href: "/survey-vps",
             icon: ShieldCheck,
-            badge: { label: "Clean IP", tone: "emerald" },
+            badge: { label: { en: "Clean IP", bn: "ক্লিন IP" }, tone: "emerald" },
           },
           {
-            title: "Windows VPS / RDP",
-            desc: "Dedicated Windows desktop & RDP access",
+            title: { en: "Windows VPS / RDP", bn: "Windows VPS / RDP" },
+            desc: {
+              en: "Dedicated Windows desktop & RDP access",
+              bn: "ডেডিকেটেড Windows ডেস্কটপ ও RDP অ্যাক্সেস",
+            },
             href: "/isp-vps#plans",
             icon: FaWindows,
           },
         ],
       },
       {
-        heading: "Cloud & Scale",
+        heading: { en: "Cloud & Scale", bn: "ক্লাউড ও স্কেল" },
         items: [
           {
-            title: "Cloud VPS",
-            desc: "High-speed NVMe compute · Instant deploy",
+            title: { en: "Cloud VPS", bn: "ক্লাউড VPS" },
+            desc: {
+              en: "High-speed NVMe compute · Instant deploy",
+              bn: "হাই-স্পিড NVMe কম্পিউট · ইনস্ট্যান্ট ডিপ্লয়",
+            },
             href: "/cloud-vps",
             icon: FaLinux,
-            badge: { label: "Fast", tone: "blue" },
+            badge: { label: { en: "Fast", bn: "ফাস্ট" }, tone: "blue" },
           },
           {
-            title: "Reseller Program",
-            desc: "Volume discounts up to 20% for teams",
+            title: { en: "Reseller Program", bn: "রিসেলার প্রোগ্রাম" },
+            desc: {
+              en: "Volume discounts up to 20% for teams",
+              bn: "টিমের জন্য ২০% পর্যন্ত ভলিউম ডিসকাউন্ট",
+            },
             href: "/resellers",
             icon: Store,
           },
           {
-            title: "Hot Deals & Offers",
-            desc: "Limited-time server bundles & promos",
+            title: { en: "Hot Deals & Offers", bn: "হট ডিল ও অফার" },
+            desc: {
+              en: "Limited-time server bundles & promos",
+              bn: "সীমিত সময়ের সার্ভার বান্ডেল ও প্রোমো",
+            },
             href: "/hot-deals",
             icon: Flame,
-            badge: { label: "Hot", tone: "rose" },
+            badge: { label: { en: "Hot", bn: "হট" }, tone: "rose" },
           },
         ],
       },
@@ -123,41 +142,56 @@ export const NAV_CATEGORIES: NavCategory[] = [
   },
   {
     id: "tools",
-    label: "Free Tools",
+    label: { en: "Free Tools", bn: "ফ্রি টুলস" },
     icon: Wrench,
     align: "center",
     columns: [
       {
-        heading: "IP & Privacy Diagnostics",
+        heading: {
+          en: "IP & Privacy Diagnostics",
+          bn: "IP ও প্রাইভেসি ডায়াগনস্টিকস",
+        },
         items: [
           {
-            title: "IP Fraud Checker",
-            desc: "Check live IPQS & residential trust score",
+            title: { en: "IP Fraud Checker", bn: "IP ফ্রড চেকার" },
+            desc: {
+              en: "Check live IPQS & residential trust score",
+              bn: "লাইভ IPQS ও রেসিডেন্সিয়াল ট্রাস্ট স্কোর দেখুন",
+            },
             href: "/tools/ip-checker",
             icon: Search,
-            badge: { label: "Popular", tone: "amber" },
+            badge: { label: { en: "Popular", bn: "জনপ্রিয়" }, tone: "amber" },
           },
           {
-            title: "WebRTC Leak Test",
-            desc: "Verify zero real-IP or DNS exposure",
+            title: { en: "WebRTC Leak Test", bn: "WebRTC লিক টেস্ট" },
+            desc: {
+              en: "Verify zero real-IP or DNS exposure",
+              bn: "রিয়েল-IP বা DNS এক্সপোজার শূন্য কিনা যাচাই করুন",
+            },
             href: "/tools/webrtc-test",
             icon: Activity,
           },
         ],
       },
       {
-        heading: "Network & Routing",
+        heading: { en: "Network & Routing", bn: "নেটওয়ার্ক ও রাউটিং" },
         items: [
           {
-            title: "Looking Glass",
-            desc: "Test live latency, ping & BGP routing",
+            title: { en: "Looking Glass", bn: "লুকিং গ্লাস" },
+            desc: {
+              en: "Test live latency, ping & BGP routing",
+              bn: "লাইভ লেটেন্সি, পিং ও BGP রাউটিং টেস্ট করুন",
+            },
             href: "/tools/looking-glass",
             icon: Terminal,
-            badge: { label: "Live", tone: "emerald" },
+            badge: { label: { en: "Live", bn: "লাইভ" }, tone: "emerald" },
           },
           {
-            title: "Network Status",
-            desc: "Real-time node uptime & health monitor",
+            title: { en: "Network Status", bn: "নেটওয়ার্ক স্ট্যাটাস" },
+            desc: {
+              en: "Real-time node uptime & health monitor",
+              bn: "রিয়েল-টাইম নোড আপটাইম ও হেলথ মনিটর",
+            },
             href: "/status",
             icon: Server,
           },
@@ -167,53 +201,68 @@ export const NAV_CATEGORIES: NavCategory[] = [
   },
   {
     id: "guides",
-    label: "Guides",
+    label: { en: "Guides", bn: "গাইড" },
     icon: BookOpen,
     href: "/blog",
   },
   {
     id: "support",
-    label: "Support",
+    label: { en: "Support", bn: "সাপোর্ট" },
     icon: Headset,
     align: "right",
     columns: [
       {
-        heading: "Help & Support",
+        heading: { en: "Help & Support", bn: "হেল্প ও সাপোর্ট" },
         items: [
           {
-            title: "Contact Us",
-            desc: "Get in touch with Dhaka operations",
+            title: { en: "Contact Us", bn: "যোগাযোগ করুন" },
+            desc: {
+              en: "Get in touch with Dhaka operations",
+              bn: "ঢাকা অপারেশনস টিমের সাথে যোগাযোগ করুন",
+            },
             href: "/contact",
             icon: Phone,
           },
           {
-            title: "About PrimaVPS",
-            desc: "Company, DBID & compliance details",
+            title: { en: "About PrimaVPS", bn: "PrimaVPS সম্পর্কে" },
+            desc: {
+              en: "Company, DBID & compliance details",
+              bn: "কোম্পানি, DBID ও কমপ্লায়েন্স তথ্য",
+            },
             href: "/about",
             icon: Building2,
           },
         ],
       },
       {
-        heading: "Live Chat & Channels",
+        heading: { en: "Live Chat & Channels", bn: "লাইভ চ্যাট ও চ্যানেল" },
         items: [
           {
-            title: "Live Chat",
-            desc: "Instant chat support with our team",
+            title: { en: "Live Chat", bn: "লাইভ চ্যাট" },
+            desc: {
+              en: "Instant chat support with our team",
+              bn: "আমাদের টিমের সাথে ইনস্ট্যান্ট চ্যাট সাপোর্ট",
+            },
             action: "open-chat",
             icon: MessageCircle,
-            badge: { label: "24/7", tone: "emerald" },
+            badge: { label: { en: "24/7", bn: "২৪/৭" }, tone: "emerald" },
           },
           {
-            title: "WhatsApp Support",
-            desc: "Chat with us directly on WhatsApp",
+            title: { en: "WhatsApp Support", bn: "WhatsApp সাপোর্ট" },
+            desc: {
+              en: "Chat with us directly on WhatsApp",
+              bn: "সরাসরি WhatsApp-এ আমাদের সাথে চ্যাট করুন",
+            },
             href: COMPANY_INFO.contact.whatsappUrl,
             external: true,
             icon: FaWhatsapp,
           },
           {
-            title: "Email Support",
-            desc: COMPANY_INFO.contact.supportEmail,
+            title: { en: "Email Support", bn: "ইমেইল সাপোর্ট" },
+            desc: {
+              en: COMPANY_INFO.contact.supportEmail,
+              bn: COMPANY_INFO.contact.supportEmail,
+            },
             href: `mailto:${COMPANY_INFO.contact.supportEmail}`,
             external: true,
             icon: Mail,

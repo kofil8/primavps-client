@@ -2,21 +2,22 @@
 
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { Reveal } from "@/components/ui/reveal";
+import type { Language, Localized } from "@/lib/i18n";
+import { useLanguage } from "@/lib/language";
 import { CheckCircle2, Star } from "lucide-react";
 import Image from "next/image";
 import { useId, useState } from "react";
 
 export interface ReviewItem {
   id: string;
-  name: string;
-  nameEn: string;
+  name: Localized<string>;
   initials: string;
   avatarUrl: string;
-  role: string;
-  location: string;
+  role: Localized<string>;
+  location: Localized<string>;
   countryTag: string;
   countryCode: string;
-  quote: string;
+  quote: Localized<string>;
 }
 
 // ─── 8 Focused Reviews (Ready to swap with Backend API later) ─────────────────
@@ -24,109 +25,137 @@ export interface ReviewItem {
 const REVIEWS: ReviewItem[] = [
   {
     id: "r-1",
-    name: "তানভীর আহমেদ",
-    nameEn: "Tanvir Ahmed",
+    name: { en: "Tanvir Ahmed", bn: "তানভীর আহমেদ" },
     initials: "TA",
     avatarUrl: "/avatar/man-1.webp",
-    role: "Software QA Engineer",
-    location: "Chittagong",
+    role: { en: "Software QA Engineer", bn: "Software QA Engineer" },
+    location: { en: "Chittagong", bn: "চট্টগ্রাম" },
     countryTag: "US AT&T ISP",
     countryCode: "us",
-    quote:
-      "US রিমোট ক্লায়েন্ট প্ল্যাটফর্মে টেস্টিং এবং সিঙ্ক করার জন্য 0/100 IPQS স্কোরের এই ডেডিকেটেড আইপি দারুণ কার্যকর। কোনো ফ্ল্যাগ বা কানেক্টিভিটি ড্রপ নেই।",
+    quote: {
+      en: "This dedicated IP with a 0/100 IPQS score is perfect for testing and syncing on US remote client platforms. No flags, no connectivity drops.",
+      bn: "US রিমোট ক্লায়েন্ট প্ল্যাটফর্মে টেস্টিং এবং সিঙ্ক করার জন্য 0/100 IPQS স্কোরের এই ডেডিকেটেড আইপি দারুণ কার্যকর। কোনো ফ্ল্যাগ বা কানেক্টিভিটি ড্রপ নেই।",
+    },
   },
   {
     id: "r-2",
-    name: "সাবরিনা ইয়াসমিন",
-    nameEn: "Sabrina Yasmin",
+    name: { en: "Sabrina Yasmin", bn: "সাবরিনা ইয়াসমিন" },
     initials: "SY",
     avatarUrl: "/avatar/woman-1.webp",
-    role: "Remote Account Manager",
-    location: "Dhaka",
+    role: {
+      en: "Remote Account Manager",
+      bn: "Remote Account Manager",
+    },
+    location: { en: "Dhaka", bn: "ঢাকা" },
     countryTag: "UK Virgin ISP",
     countryCode: "gb",
-    quote:
-      "রিমোট ইউকে মার্কেটপ্লেসে কাজ করার জন্য জিরো WebRTC লিক থাকাটা বাধ্যতামূলক ছিল। উইন্ডোজ ১১ ফুল অ্যাডমিন RDP স্পিড অসম্ভব স্মুথ।",
+    quote: {
+      en: "Zero WebRTC leaks were mandatory for working on remote UK marketplaces. The Windows 11 full-admin RDP is incredibly smooth.",
+      bn: "রিমোট ইউকে মার্কেটপ্লেসে কাজ করার জন্য জিরো WebRTC লিক থাকাটা বাধ্যতামূলক ছিল। উইন্ডোজ ১১ ফুল অ্যাডমিন RDP স্পিড অসম্ভব স্মুথ।",
+    },
   },
   {
     id: "r-3",
-    name: "ফারহান চৌধুরী",
-    nameEn: "Farhan Chowdhury",
+    name: { en: "Farhan Chowdhury", bn: "ফারহান চৌধুরী" },
     initials: "FC",
     avatarUrl: "/avatar/man-2.webp",
-    role: "eCommerce Specialist",
-    location: "Sylhet",
+    role: { en: "eCommerce Specialist", bn: "eCommerce Specialist" },
+    location: { en: "Sylhet", bn: "সিলেট" },
     countryTag: "UK BT ISP",
     countryCode: "gb",
-    quote:
-      "আন্তর্জাতিক ই-কমার্স প্ল্যাটফর্ম ম্যানেজমেন্টের জন্য ১০০% ক্লিন UK ব্রডব্যান্ড আইপি। কোনো WebRTC বা DNS লিক নেই, উইন্ডোজ ১১ পারফরম্যান্স অনেক দ্রুত ও স্মুথ।",
+    quote: {
+      en: "A 100% clean UK broadband IP for managing international e-commerce platforms. No WebRTC or DNS leaks, and Windows 11 performance is much faster and smoother.",
+      bn: "আন্তর্জাতিক ই-কমার্স প্ল্যাটফর্ম ম্যানেজমেন্টের জন্য ১০০% ক্লিন UK ব্রডব্যান্ড আইপি। কোনো WebRTC বা DNS লিক নেই, উইন্ডোজ ১১ পারফরম্যান্স অনেক দ্রুত ও স্মুথ।",
+    },
   },
   {
     id: "r-4",
-    name: "মাহমুদুল হাসান",
-    nameEn: "Mahmudul Hasan",
+    name: { en: "Mahmudul Hasan", bn: "মাহমুদুল হাসান" },
     initials: "MH",
     avatarUrl: "/avatar/man-3.webp",
-    role: "Digital Agency Lead",
-    location: "Dhaka",
+    role: { en: "Digital Agency Lead", bn: "Digital Agency Lead" },
+    location: { en: "Dhaka", bn: "ঢাকা" },
     countryTag: "US Comcast ISP",
     countryCode: "us",
-    quote:
-      "রাত ২টায় বিকাশ পেমেন্ট করে ৯০ সেকেন্ডে ফুল অ্যাডমিন RDP পেয়েছি। কোনো অপেক্ষা ছাড়া এমন ইনস্ট্যান্ট সার্ভিস দেশে প্রথম।",
+    quote: {
+      en: "I paid with bKash at 2 AM and had full admin RDP in 90 seconds. Instant service like this is a first in the country.",
+      bn: "রাত ২টায় বিকাশ পেমেন্ট করে ৯০ সেকেন্ডে ফুল অ্যাডমিন RDP পেয়েছি। কোনো অপেক্ষা ছাড়া এমন ইনস্ট্যান্ট সার্ভিস দেশে প্রথম।",
+    },
   },
   {
     id: "r-5",
-    name: "সাকিবুর রহমান",
-    nameEn: "Sakibur Rahman",
+    name: { en: "Sakibur Rahman", bn: "সাকিবুর রহমান" },
     initials: "SR",
     avatarUrl: "/avatar/man-4.webp",
-    role: "Remote Ops Lead",
-    location: "Dhaka",
+    role: { en: "Remote Ops Lead", bn: "Remote Ops Lead" },
+    location: { en: "Dhaka", bn: "ঢাকা" },
     countryTag: "DE Telekom ISP",
     countryCode: "de",
-    quote:
-      "Deutsche Telekom আইপি দিয়ে ইউরোপের ক্লায়েন্ট কমিউনিকেশন ও ডেটা প্রসেসিং একদম নিরাপদ। লাইভ পিং ১৪৪ms এবং সাপোর্ট দারুণ।",
+    quote: {
+      en: "Handling European client communication and data processing on a Deutsche Telekom IP is completely safe. Live ping is 144 ms and support is great.",
+      bn: "Deutsche Telekom আইপি দিয়ে ইউরোপের ক্লায়েন্ট কমিউনিকেশন ও ডেটা প্রসেসিং একদম নিরাপদ। লাইভ পিং ১৪৪ms এবং সাপোর্ট দারুণ।",
+    },
   },
   {
     id: "r-6",
-    name: "কামরুল ইসলাম",
-    nameEn: "Kamrul Islam",
+    name: { en: "Kamrul Islam", bn: "কামরুল ইসলাম" },
     initials: "KI",
     avatarUrl: "/avatar/man-5.webp",
-    role: "Digital Marketer",
-    location: "Rajshahi",
+    role: { en: "Digital Marketer", bn: "Digital Marketer" },
+    location: { en: "Rajshahi", bn: "রাজশাহী" },
     countryTag: "FR Orange ISP",
     countryCode: "fr",
-    quote:
-      "৭ দিনের ফ্রি IP Swap পলিসি আসলেই কাজ করে। হেল্পডেস্কে জানাতেই ৩ মিনিটে ফ্রেশ ফ্রেঞ্চ আইপি রিপ্লেস করে দিয়েছে।",
+    quote: {
+      en: "The 7-day free IP swap policy really works. I messaged the helpdesk and they replaced it with a fresh French IP in 3 minutes.",
+      bn: "৭ দিনের ফ্রি IP Swap পলিসি আসলেই কাজ করে। হেল্পডেস্কে জানাতেই ৩ মিনিটে ফ্রেশ ফ্রেঞ্চ আইপি রিপ্লেস করে দিয়েছে।",
+    },
   },
   {
     id: "r-7",
-    name: "আশরাফুল ইসলাম",
-    nameEn: "Ashraful Islam",
+    name: { en: "Ashraful Islam", bn: "আশরাফুল ইসলাম" },
     initials: "AI",
     avatarUrl: "/avatar/man-6.webp",
-    role: "Ad Verification Lead",
-    location: "Sylhet",
+    role: { en: "Ad Verification Lead", bn: "Ad Verification Lead" },
+    location: { en: "Sylhet", bn: "সিলেট" },
     countryTag: "US Verizon ISP",
     countryCode: "us",
-    quote:
-      "গ্লোবাল ডিজিটাল ক্যাম্পেইন অডিট ও টেস্টের জন্য স্ট্যাটিক রেসিডেন্সিয়াল আইপি অসাধারণ। কোনো রি-ক্যাপচা বা ব্রাউজার ফিঙ্গারপ্রিন্ট এরর আসেনি।",
+    quote: {
+      en: "Static residential IP is excellent for auditing and testing global digital campaigns. No reCAPTCHA or browser fingerprint errors.",
+      bn: "গ্লোবাল ডিজিটাল ক্যাম্পেইন অডিট ও টেস্টের জন্য স্ট্যাটিক রেসিডেন্সিয়াল আইপি অসাধারণ। কোনো রি-ক্যাপচা বা ব্রাউজার ফিঙ্গারপ্রিন্ট এরর আসেনি।",
+    },
   },
   {
     id: "r-8",
-    name: "নুসরাত জাহান",
-    nameEn: "Nusrat Jahan",
+    name: { en: "Nusrat Jahan", bn: "নুসরাত জাহান" },
     initials: "NJ",
     avatarUrl: "/avatar/woman-2.webp",
-    role: "Full-Time Freelancer",
-    location: "Khulna",
+    role: { en: "Full-Time Freelancer", bn: "Full-Time Freelancer" },
+    location: { en: "Khulna", bn: "খুলনা" },
     countryTag: "US Spectrum ISP",
     countryCode: "us",
-    quote:
-      "বিদেশি হোস্টিংয়ে টিকিট কেটে ২৪ ঘণ্টা অপেক্ষা করতে হতো। এখানে লাইভ চ্যাটেই জরুরি সাপোর্ট ও তাৎক্ষণিক সমাধান পাওয়া যায়।",
+    quote: {
+      en: "With foreign hosting I used to open a ticket and wait 24 hours. Here I get urgent support and an instant fix right on live chat.",
+      bn: "বিদেশি হোস্টিংয়ে টিকিট কেটে ২৪ ঘণ্টা অপেক্ষা করতে হতো। এখানে লাইভ চ্যাটেই জরুরি সাপোর্ট ও তাৎক্ষণিক সমাধান পাওয়া যায়।",
+    },
   },
 ];
+
+const SECTION_COPY: Localized<{
+  eyebrow: string;
+  heading: string;
+  desc: string;
+}> = {
+  en: {
+    eyebrow: "Customer reviews",
+    heading: "Real experience from professional and global teams",
+    desc: "Reliable feedback from clean residential and cloud server users across the USA, UK, Germany and France.",
+  },
+  bn: {
+    eyebrow: "কাস্টমার রিভিউ",
+    heading: "প্রফেশনাল ও গ্লোবাল টিমের বাস্তব অভিজ্ঞতা",
+    desc: "ইউএস, ইউকে, জার্মানি ও ফ্রান্সের ক্লিন রেসিডেন্সিয়াল ও ক্লাউড সার্ভার ব্যবহারকারীদের নির্ভরযোগ্য ফিডব্যাক।",
+  },
+};
 
 function ReviewAvatar({
   src,
@@ -163,7 +192,13 @@ function ReviewAvatar({
   );
 }
 
-function ReviewCard({ review }: { review: ReviewItem }) {
+function ReviewCard({
+  review,
+  language,
+}: {
+  review: ReviewItem;
+  language: Language;
+}) {
   return (
     <div className="flex w-[320px] shrink-0 flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-all duration-300 hover:border-slate-300 hover:shadow-md w-[275px] p-4 sm:w-[350px] sm:p-6 lg:w-[380px]">
       {/* Top: 5 Stars + Verified + ISP Tag */}
@@ -189,7 +224,7 @@ function ReviewCard({ review }: { review: ReviewItem }) {
 
         {/* Quote */}
         <p className="mt-4 text-xs font-medium leading-relaxed text-slate-700 sm:text-sm">
-          &ldquo;{review.quote}&rdquo;
+          &ldquo;{review.quote[language]}&rdquo;
         </p>
       </div>
 
@@ -197,15 +232,15 @@ function ReviewCard({ review }: { review: ReviewItem }) {
       <div className="mt-5 flex items-center gap-3 border-t border-slate-100 pt-4">
         <ReviewAvatar
           src={review.avatarUrl}
-          alt={review.nameEn}
+          alt={review.name.en}
           initials={review.initials}
         />
         <div className="min-w-0 flex-1">
           <p className="truncate text-xs font-bold text-slate-900">
-            {review.name}
+            {review.name[language]}
           </p>
           <p className="truncate text-[11px] text-slate-500">
-            {review.role} · {review.location}
+            {review.role[language]} · {review.location[language]}
           </p>
         </div>
       </div>
@@ -214,6 +249,8 @@ function ReviewCard({ review }: { review: ReviewItem }) {
 }
 
 export function CustomerReviewsCarousel() {
+  const { language } = useLanguage();
+  const t = SECTION_COPY[language];
   const baseId = useId();
   const reviewStream = [...REVIEWS, ...REVIEWS];
 
@@ -227,17 +264,16 @@ export function CustomerReviewsCarousel() {
       <div className="shell">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
-            কাস্টমার রিভিউ
+            {t.eyebrow}
           </p>
           <h2
             id={`${baseId}-heading`}
             className="mt-2 font-display text-2xl font-extrabold leading-[1.2] tracking-tight text-slate-900 sm:text-4xl"
           >
-            প্রফেশনাল ও গ্লোবাল টিমের বাস্তব অভিজ্ঞতা
+            {t.heading}
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-slate-600 sm:text-base">
-            ইউএস, ইউকে, জার্মানি ও ফ্রান্সের ক্লিন রেসিডেন্সিয়াল ও ক্লাউড সার্ভার
-            ব্যবহারকারীদের নির্ভরযোগ্য ফিডব্যাক।
+            {t.desc}
           </p>
         </Reveal>
       </div>
@@ -245,12 +281,16 @@ export function CustomerReviewsCarousel() {
       {/* Single-Row Smooth Infinite Marquee */}
       <div className="relative mt-10 w-full overflow-hidden">
         {/* Side Fade Masks */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-20 bg-gradient-to-r from-white via-white/80 to-transparent w-6 sm:w-24 lg:w-40" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-20 bg-gradient-to-l from-white via-white/80 to-transparent w-6 sm:w-24 lg:w-40" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-6 bg-gradient-to-r from-white via-white/80 to-transparent sm:w-24 lg:w-40" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-6 bg-gradient-to-l from-white via-white/80 to-transparent sm:w-24 lg:w-40" />
 
         <div className="flex w-max gap-5 animate-marquee hover:[animation-play-state:paused] sm:gap-6">
           {reviewStream.map((rev, idx) => (
-            <ReviewCard key={`${rev.id}-${idx}`} review={rev} />
+            <ReviewCard
+              key={`${rev.id}-${idx}`}
+              review={rev}
+              language={language}
+            />
           ))}
         </div>
       </div>

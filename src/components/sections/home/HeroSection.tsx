@@ -147,10 +147,11 @@ export function HeroSection() {
               }}
             >
               <Image
-                src="/hero-main.png"
+                src="/hero-main.webp"
                 alt="Clean Residential ISP IP VPS Illustration"
                 width={560}
                 height={418}
+                sizes="(max-width: 640px) 340px, (max-width: 1024px) 420px, (max-width: 1280px) 490px, 560px"
                 priority
                 fetchPriority="high"
                 className="h-auto w-full select-none drop-shadow-[0_20px_35px_rgba(37,99,235,0.14)]"

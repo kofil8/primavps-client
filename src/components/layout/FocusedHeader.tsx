@@ -2,9 +2,37 @@
 
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { COMPANY_INFO } from "@/lib/config/company";
+import type { Localized } from "@/lib/i18n";
+import { useLanguage } from "@/lib/language";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
+
+const FOCUSED_COPY: Localized<{
+  backToHome: string;
+  support: string;
+  supportSteps: string;
+  primavpsHome: string;
+  whatsappSupport: string;
+  ssl: string;
+}> = {
+  en: {
+    backToHome: "Back to home",
+    support: "Support",
+    supportSteps: "Support",
+    primavpsHome: "primavps home",
+    whatsappSupport: "WhatsApp Support",
+    ssl: "256-bit SSL",
+  },
+  bn: {
+    backToHome: "হোমে ফিরুন",
+    support: "সাপোর্ট",
+    supportSteps: "সাপোর্ট",
+    primavpsHome: "primavps হোম",
+    whatsappSupport: "WhatsApp সাপোর্ট",
+    ssl: "২৫৬-বিট SSL",
+  },
+};
 
 interface AuthHeaderAction {
   prompt?: string;
@@ -31,11 +59,15 @@ export function FocusedHeader({
   step = 2,
   showSteps = false,
   backHref = "/",
-  backLabel = "Back to home",
+  backLabel,
   supportLabel,
   authAction,
 }: FocusedHeaderProps) {
-  const resolvedSupportLabel = supportLabel ?? (showSteps ? "সাপোর্ট" : "Support");
+  const { language } = useLanguage();
+  const t = FOCUSED_COPY[language];
+  const resolvedBackLabel = backLabel ?? t.backToHome;
+  const resolvedSupportLabel =
+    supportLabel ?? (showSteps ? t.supportSteps : t.support);
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
@@ -44,7 +76,7 @@ export function FocusedHeader({
         <div className="flex min-w-0 items-center gap-3.5">
           <Link
             href="/"
-            aria-label="Primavps home"
+                          aria-label={t.primavpsHome}
             className="shrink-0 transition-opacity hover:opacity-90 focus-visible:outline-none"
           >
             <BrandLogo theme="light" size="md" />
@@ -57,7 +89,7 @@ export function FocusedHeader({
             className="hidden items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-slate-500 transition-colors hover:text-slate-900 sm:inline-flex"
           >
             <ArrowLeft size={13} aria-hidden="true" />
-            <span>{backLabel}</span>
+            <span>{resolvedBackLabel}</span>
           </Link>
         </div>
 
@@ -114,7 +146,7 @@ export function FocusedHeader({
           ) : (
             <span className="hidden items-center gap-1 text-[11px] font-semibold text-emerald-700 lg:inline-flex">
               <ShieldCheck size={14} aria-hidden="true" />
-              <span>256-bit SSL</span>
+              <span>{t.ssl}</span>
             </span>
           )}
 
@@ -122,7 +154,7 @@ export function FocusedHeader({
             href={COMPANY_INFO.contact.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="WhatsApp Support"
+                          aria-label={t.whatsappSupport}
             className={`inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800 ${
               authAction ? "hidden sm:inline-flex" : "inline-flex"
             }`}
